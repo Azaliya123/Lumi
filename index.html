@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumi — твой планировщик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h1 class="logo">Lumi</h1>
+
+            <nav>
+                <a href="#" class="active" id="homeLink">Главная</a>
+                <a href="#" id="tasksLink">Мои задачи</a>
+                <a href="#" id="calendarLink">Календарь</a>
+                <a href="#" id="designLink">Оформление</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="header">
+                <p>Твоё пространство для планирования</p>
+            </header>
+
+            <section class="welcome-card">
+                <h2>Добро пожаловать в Lumi!</h2>
+                <p>Маленькими шагами к большим успехам ✨</p>
+            </section>
+            
+<section class="tasks-section" id="tasksSection">
+
+    <div class="section-header">
+        <div>
+            <h2>Мои задачи</h2>
+            <p>Всё начинается с маленького шага</p>
+        </div>
+
+        
+        <button class="add-task-btn" id="openForm">
+            + Добавить задачу
+        </button>
+
+    </div>
+    <div class="progress-card">
+        <div class="progress-header">
+            <h3>Твой прогресс ✨</h3>
+            <span id="progressCount">0/0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="motivationText">Я верю в тебя! 💜</p>
+    </div>
+    <div class="tasks-card" id="tasksList">
+        
+    </div>
+
+    
+<div class="task-form" id="taskForm">
+
+    <h3>Новая задача</h3>
+
+    <input
+        type="text"
+        id="taskTitle"
+        placeholder="Название задачи"
+    >
+
+    <textarea
+        id="taskDescription"
+        placeholder="Описание задачи (необязательно)"
+    ></textarea>
+
+    <div class="form-buttons">
+        <button class="cancel-btn" id="cancelForm">
+            Отмена
+        </button>
+
+        <button class="save-btn" id="saveTask">
+            Сохранить
+        </button>
+    </div>
+
+</div>
+
+</section>
+<section class="calendar-section" id="calendarSection">
+
+    <div class="section-header">
+        <div>
+            <h2>Мой календарь</h2>
+            <p>Планируй свои дни с удовольствием ✨</p>
+        </div>
+    </div>
+
+    <div class="calendar-card">
+
+        <div class="calendar-header">
+            <button id="prevMonth">←</button>
+            <h3 id="monthTitle"></h3>
+            <button id="nextMonth">→</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Пн</span>
+            <span>Вт</span>
+            <span>Ср</span>
+            <span>Чт</span>
+            <span>Пт</span>
+            <span>Сб</span>
+            <span>Вс</span>
+        </div>
+
+        <div class="calendar-days" id="calendarDays"></div>
+
+    </div>
+
+</section>
+        </main>
+
+    </div>
+    <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+        <div class="modal-icon">✦</div>
+
+        <h3>Удалить задачу?</h3>
+
+        <p>Ты уверена, что хочешь удалить эту задачу?</p>
+
+        <div class="modal-buttons">
+            <button class="cancel-btn" id="cancelDelete">
+                Отмена
+            </button>
+
+            <button class="delete-confirm-btn" id="confirmDelete">
+                Удалить
+            </button>
+        </div>
+    </div>
+</div>
+    <div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <div class="modal-icon">✎</div>
+
+        <h3>Редактировать задачу</h3>
+
+        <input
+            type="text"
+            id="editTitle"
+            placeholder="Название задачи"
+        >
+
+        <textarea
+            id="editDescription"
+            placeholder="Описание задачи"
+        ></textarea>
+
+        <div class="modal-buttons">
+            <button class="cancel-btn" id="cancelEdit">
+                Отмена
+            </button>
+
+            <button class="save-btn" id="saveEdit">
+                Сохранить
+            </button>
+        </div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

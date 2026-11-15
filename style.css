@@ -1,0 +1,570 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f5fc;
+    color: #393344;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-right: 1px solid #eee7f5;
+}
+
+.logo {
+    color: #9b82c4;
+    font-size: 32px;
+    margin: 0 0 40px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #777080;
+    padding: 13px;
+    border-radius: 12px;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #f0eafa;
+    color: #8c70b8;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.header p {
+    color: #958b9e;
+}
+
+.welcome-card {
+    background-color: #ffffff;
+    border: 1px solid #f0e8f5;
+    border-radius: 24px;
+    padding: 30px;
+    margin-top: 25px;
+    box-shadow: 0 8px 25px rgba(210, 170, 200, 0.15);
+}
+
+.welcome-card h2 {
+    color: #9b82c4;
+    margin-top: 0;
+}
+
+.welcome-card p {
+    color: #9a7d91;
+}
+
+.tasks-section {
+    margin-top: 35px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #514663;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: #958b9e;
+    margin-top: 0;
+}
+
+.add-task-btn {
+    background-color: #9b82c4;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.add-task-btn:hover {
+    background-color: #876bb3;
+}
+
+.tasks-card {
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 20px;
+    padding: 15px 25px;
+    box-shadow: 0 8px 25px rgba(210, 170, 200, 0.12);
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #f1edf5;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item input {
+    accent-color: #9b82c4;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.task-item span {
+    color: #514663;
+    font-size: 15px;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-item p {
+    color: #958b9e;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 0 29px;
+}
+
+.task-form {
+    display: none;
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.task-form h3 {
+    color: #514663;
+    margin-top: 0;
+}
+
+.task-form input,
+.task-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.task-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.form-buttons button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background-color: #f1edf5;
+    color: #6e637a;
+}
+
+.save-btn {
+    background-color: #9b82c4;
+    color: white;
+}
+.delete-btn {
+    align-self: flex-start;
+    background-color: #f8eff8;
+    color: #b58ab5;
+    border: none;
+    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #f2dceF;
+}
+/* Окно подтверждения удаления */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 51, 68, 0.35);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #ffffff;
+    width: 350px;
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(120, 90, 150, 0.2);
+}
+
+.modal-icon {
+    width: 55px;
+    height: 55px;
+    background-color: #f2eafb;
+    color: #9b82c4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    margin: 0 auto 15px;
+}
+
+.modal h3 {
+    color: #514663;
+    margin-bottom: 10px;
+}
+
+.modal p {
+    color: #958b9e;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.delete-confirm-btn {
+    background-color: #9b82c4;
+    color: white;
+}
+
+.delete-confirm-btn:hover {
+    background-color: #876bb3;
+}
+
+.modal-buttons .cancel-btn {
+    background-color: #f1edf5;
+    color: #6e637a;
+}
+.task-arrow {
+    color: #9b82c4;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-arrow {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: #f5f0fa;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.task-arrow::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #9b82c4;
+    border-bottom: 2px solid #9b82c4;
+    transform: rotate(45deg);
+}
+
+.progress-card {
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.progress-header h3 {
+    margin: 0;
+    color: #514663;
+    font-size: 17px;
+}
+
+#progressCount {
+    color: #9b82c4;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background-color: #eee8f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #9b82c4;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+#motivationText {
+    color: #958b9e;
+    font-size: 13px;
+    margin: 14px 0 0;
+}
+.edit-btn {
+    background-color: #f5f0fa;
+    color: #9b82c4;
+    border: none;
+    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.edit-btn:hover {
+    background-color: #eee5f8;
+}
+
+.task-form {
+    display: none;
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+}
+.tasks-section {
+    overflow: visible !important;
+}
+
+.task-form {
+    position: relative;
+    z-index: 10;
+}
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f5f0fa;
+    color: #9b82c4;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.menu-btn:hover {
+    background-color: #eee5f8;
+}
+
+.task-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    width: 155px;
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 5px 20px rgba(120, 90, 150, 0.15);
+    z-index: 20;
+}
+
+.task-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-menu button {
+    border: none;
+    background: none;
+    padding: 10px;
+    text-align: left;
+    color: #514663;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.task-menu button:hover {
+    background-color: #f5f0fa;
+}
+
+.task-menu button:last-child {
+    color: #b58ab5;
+}
+#editModal input,
+#editModal textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#editModal textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+.calendar-section {
+    display: none;
+}
+
+.calendar-card {
+    background-color: white;
+    border: 1px solid #f0e8f5;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendar-header h3 {
+    color: #514663;
+}
+
+.calendar-header button {
+    border: none;
+    background-color: #f5f0fa;
+    color: #9b82c4;
+    border-radius: 10px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    color: #958b9e;
+    margin-bottom: 15px;
+}
+
+.calendar-days {
+    color: #514663;
+}
+
+.calendar-day {
+    min-height: 65px;
+    border: 1px solid #f0e8f5;
+    border-radius: 12px;
+    background-color: white;
+    color: #514663;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-day:hover {
+    background-color: #f5f0fa;
+    border-color: #cbb9e3;
+}
+
+.calendar-day.today {
+    background-color: #f0eafa;
+    border: 1px solid #9b82c4;
+    color: #876bb3;
+    font-weight: bold;
+}
+
+.calendar-empty {
+    min-height: 65px;
+}
