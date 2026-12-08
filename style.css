@@ -141,7 +141,7 @@ nav a.active {
     cursor: pointer;
 }
 
-.task-item span {
+.task-item span:not(.task-arrow) {
     color: #514663;
     font-size: 15px;
 }
@@ -314,6 +314,7 @@ nav a.active {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: 100%;
 }
 
 .task-content {
@@ -567,4 +568,24 @@ nav a.active {
 
 .calendar-empty {
     min-height: 65px;
+}
+
+.task-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.calendar-day {
+    position: relative;
+}
+
+.calendar-day.has-task::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: #9b82c4;
+    border-radius: 50%;
 }

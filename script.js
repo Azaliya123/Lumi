@@ -10,6 +10,7 @@ const progressFill = document.getElementById("progressFill");
 const motivationText = document.getElementById("motivationText");
 const taskTitle = document.getElementById("taskTitle");
 const taskDescription = document.getElementById("taskDescription");
+const taskDate = document.getElementById("taskDate");
 const saveTask = document.getElementById("saveTask");
 const tasksList = document.getElementById("tasksList");
 const editModal = document.getElementById("editModal");
@@ -89,6 +90,7 @@ function renderCalendar() {
         calendarDays.appendChild(emptyDay);
     }
 
+    
     for (let day = 1; day <= daysInMonth; day++) {
 
         const dayElement = document.createElement("button");
@@ -96,8 +98,32 @@ function renderCalendar() {
         dayElement.className = "calendar-day";
         dayElement.textContent = day;
 
+        // Проверяем, является ли дата сегодняшней
+        const isToday =
+            day === currentDate.getDate() &&
+            currentMonth === currentDate.getMonth() &&
+            currentYear === currentDate.getFullYear();
+
+        // Выделяем сегодняшний день
+        if (isToday) {
+            dayElement.classList.add("today");
+        }
+
+        // Проверяем, есть ли задачи на этот день
+        const hasTasks = tasks.some(function(task) {
+            return task.date ===
+                currentYear + "-" +
+                String(currentMonth + 1).padStart(2, "0") + "-" +
+                String(day).padStart(2, "0");
+        });
+
+        if (hasTasks) {
+            dayElement.classList.add("has-task");
+        }
+
         calendarDays.appendChild(dayElement);
     }
+        
 }
 
 prevMonth.addEventListener("click", function() {
@@ -155,6 +181,7 @@ cancelForm.addEventListener("click", function() {
 
     taskTitle.value = "";
     taskDescription.value = "";
+    taskDate.value = "";
 });
 
 cancelEdit.addEventListener("click", function() {
@@ -198,6 +225,7 @@ saveTask.addEventListener("click", function() {
     const task = {
         title: title,
         description: description,
+        date: taskDate.value,
         completed: false
     };
 
@@ -207,9 +235,11 @@ saveTask.addEventListener("click", function() {
 saveTasks();
 renderTasks();
 updateProgress();
+updateMotivation();
 
     taskTitle.value = "";
     taskDescription.value = "";
+    taskDate.value = "";
 
     taskForm.style.display = "none";
 });
@@ -228,6 +258,7 @@ confirmDelete.addEventListener("click", function() {
             saveTasks();
             renderTasks();
             updateProgress();
+            updateMotivation();
         }
     }
 
@@ -242,13 +273,42 @@ function savePhrase(phrase) {
     localStorage.setItem("lastPhrase", phrase);
 }
 
+
 function loadTasks() {
     const savedTasks = localStorage.getItem("tasks");
 
     if (savedTasks) {
-        tasks = JSON.parse(savedTasks);
+        try {
+            const parsedTasks = JSON.parse(savedTasks);
+
+            if (Array.isArray(parsedTasks)) {
+                tasks = parsedTasks.filter(function(task) {
+                    return task &&
+                        typeof task === "object" &&
+                        typeof task.title === "string";
+                });
+
+                tasks.forEach(function(task) {
+                    if (typeof task.description !== "string") {
+                        task.description = "";
+                    }
+
+                    if (typeof task.completed !== "boolean") {
+                        task.completed = false;
+                    }
+                });
+
+            } else {
+                tasks = [];
+            }
+
+        } catch (error) {
+            console.error("Ошибка загрузки задач:", error);
+            tasks = [];
+        }
     }
 }
+
 function loadPhrase() {
     const savedPhrase = localStorage.getItem("lastPhrase");
 
@@ -257,13 +317,14 @@ function loadPhrase() {
         motivationText.textContent = savedPhrase;
     }
 }
-
-function displayTask(task) {
-    document.addEventListener("click", function() {
+document.addEventListener("click", function() {
         document.querySelectorAll(".task-menu").forEach(function(menu) {
             menu.classList.remove("show");
         });
     });
+
+function displayTask(task) {
+    
     const newTask = document.createElement("div");
     newTask.className = "task-item";
 
@@ -283,6 +344,14 @@ function displayTask(task) {
     description.textContent = task.description;
     description.style.display = "none";
 
+    const date = document.createElement("p");
+
+    if (task.date) {
+        const dateParts = task.date.split("-");
+        date.textContent = "Дата выполнения: " +
+            dateParts[2] + "." + dateParts[1] + "." + dateParts[0];
+        date.className = "task-date";
+    }
     text.addEventListener("click", function() {
     if (description.style.display === "none") {
         description.style.display = "block";
@@ -332,6 +401,7 @@ function displayTask(task) {
 
     taskContent.appendChild(taskHeader);
     taskContent.appendChild(description);
+    taskContent.appendChild(date);
 
     newTask.appendChild(checkbox);
     newTask.appendChild(taskContent);
