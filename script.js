@@ -10,6 +10,8 @@ const progressFill = document.getElementById("progressFill");
 const motivationText = document.getElementById("motivationText");
 const taskTitle = document.getElementById("taskTitle");
 const taskDescription = document.getElementById("taskDescription");
+const selectedDateTitle = document.getElementById("selectedDateTitle");
+const selectedDateTasks = document.getElementById("selectedDateTasks");
 const taskDate = document.getElementById("taskDate");
 const saveTask = document.getElementById("saveTask");
 const tasksList = document.getElementById("tasksList");
@@ -37,8 +39,17 @@ const nextMonth = document.getElementById("nextMonth");
 let currentDate = new Date();
 let currentMonth = currentDate.getMonth();
 let currentYear = currentDate.getFullYear();
-function showPage(page) {
 
+const savedCalendarMonth = localStorage.getItem("calendarMonth");
+const savedCalendarYear = localStorage.getItem("calendarYear");
+
+if (savedCalendarMonth !== null && savedCalendarYear !== null) {
+    currentMonth = Number(savedCalendarMonth);
+    currentYear = Number(savedCalendarYear);
+}
+
+function showPage(page) {
+    localStorage.setItem("lastPage", page);
     welcomeCard.style.display = "none";
     tasksSection.style.display = "none";
     calendarSection.style.display = "none";
@@ -64,6 +75,130 @@ function showPage(page) {
         calendarLink.classList.add("active");
     }
 }
+
+
+function showTasksForDate(date) {
+    selectedDateTitle.textContent =
+        "Задачи на " + date.split("-").reverse().join(".");
+
+    selectedDateTasks.innerHTML = "";
+
+    
+const dayTasks = tasks.filter(function(task) {
+    return task.date === date;
+});
+
+if (dayTasks.length === 0) {
+    selectedDateTasks.innerHTML = `
+        <div class="calendar-empty-state">
+            <div class="calendar-cat">
+                <img src="images/cat.png" alt="Спящий котик">
+            </div>
+            <h3>Здесь пока тихо 💜</h3>
+            <p>На этот день пока нет задач. Здесь появятся твои планы и маленькие дела.</p>
+        </div>
+    `;
+    return;
+}
+
+
+    dayTasks.forEach(function(task) {
+        const taskElement = document.createElement("div");
+        taskElement.className = "calendar-task-item";
+
+        const title = document.createElement("span");
+        title.textContent = task.title;
+
+        const status = document.createElement("span");
+
+        function updateCalendarStatus() {
+            status.textContent = task.completed
+                ? "Выполнено"
+                : "В процессе";
+
+            status.className = task.completed
+                ? "calendar-task-completed"
+                : "calendar-task-pending";
+        }
+
+        updateCalendarStatus();
+        status.style.cursor = "pointer";
+
+        status.addEventListener("click", function() {
+            task.completed = !task.completed;
+
+            updateCalendarStatus();
+
+            saveTasks();
+            renderTasks();
+            updateProgress();
+            updateMotivation();
+            renderCalendar();
+        });
+
+        // Меню с троеточием
+        const menuWrapper = document.createElement("div");
+        menuWrapper.className = "menu-wrapper";
+
+        const menuButton = document.createElement("button");
+        menuButton.className = "menu-btn";
+        menuButton.textContent = "⋯";
+        menuButton.type = "button";
+
+        const menu = document.createElement("div");
+        menu.className = "task-menu";
+
+        const editOption = document.createElement("button");
+        editOption.textContent = "Редактировать";
+        editOption.type = "button";
+
+        const deleteOption = document.createElement("button");
+        deleteOption.textContent = "Удалить";
+        deleteOption.type = "button";
+
+        menuButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+
+            document.querySelectorAll(".task-menu").forEach(function(item) {
+                if (item !== menu) {
+                    item.classList.remove("show");
+                }
+            });
+
+            menu.classList.toggle("show");
+        });
+
+        editOption.addEventListener("click", function() {
+            taskToEdit = task;
+
+            editTitle.value = task.title;
+            editDescription.value = task.description;
+
+            editModal.style.display = "flex";
+            menu.classList.remove("show");
+        });
+
+        deleteOption.addEventListener("click", function() {
+            taskToDelete = task;
+            confirmModal.style.display = "flex";
+            menu.classList.remove("show");
+        });
+
+        menu.appendChild(editOption);
+        menu.appendChild(deleteOption);
+
+        menuWrapper.appendChild(menuButton);
+        menuWrapper.appendChild(menu);
+
+        taskElement.appendChild(title);
+        taskElement.appendChild(status);
+        taskElement.appendChild(menuWrapper);
+
+        selectedDateTasks.appendChild(taskElement);
+    });
+}
+
+
 function renderCalendar() {
 
     const monthNames = [
@@ -121,6 +256,21 @@ function renderCalendar() {
             dayElement.classList.add("has-task");
         }
 
+        dayElement.addEventListener("click", function() {
+            const selectedDate =
+                currentYear + "-" +
+                String(currentMonth + 1).padStart(2, "0") + "-" +
+                String(day).padStart(2, "0");
+
+            document.querySelectorAll(".calendar-day.selected").forEach(function(element) {
+                element.classList.remove("selected");
+            });
+
+            dayElement.classList.add("selected");
+            localStorage.setItem("selectedCalendarDate", selectedDate);
+            showTasksForDate(selectedDate);
+        });
+
         calendarDays.appendChild(dayElement);
     }
         
@@ -134,7 +284,8 @@ prevMonth.addEventListener("click", function() {
         currentMonth = 11;
         currentYear--;
     }
-
+    localStorage.setItem("calendarMonth", currentMonth);
+    localStorage.setItem("calendarYear", currentYear);
     renderCalendar();
 });
 
@@ -147,7 +298,8 @@ nextMonth.addEventListener("click", function() {
         currentMonth = 0;
         currentYear++;
     }
-
+    localStorage.setItem("calendarMonth", currentMonth);
+    localStorage.setItem("calendarYear", currentYear);
     renderCalendar();
 });
 
@@ -164,6 +316,26 @@ tasksLink.addEventListener("click", function(event) {
 calendarLink.addEventListener("click", function(event) {
     event.preventDefault();
     showPage("calendar");
+
+    const savedDate = localStorage.getItem("selectedCalendarDate");
+
+    if (savedDate) {
+        const parts = savedDate.split("-");
+
+        currentYear = Number(parts[0]);
+        currentMonth = Number(parts[1]) - 1;
+
+        renderCalendar();
+        showTasksForDate(savedDate);
+
+        const selectedDay = Number(parts[2]);
+
+        document.querySelectorAll(".calendar-day").forEach(function(dayElement) {
+            if (Number(dayElement.textContent) === selectedDay) {
+                dayElement.classList.add("selected");
+            }
+        });
+    }
 });
 openForm.addEventListener("click", function() {
     taskToEdit = null;
@@ -172,6 +344,7 @@ openForm.addEventListener("click", function() {
     taskDescription.value = "";
 
     taskForm.style.display = "block";
+    taskDate.value = "";
 });
 
 cancelForm.addEventListener("click", function() {
@@ -204,6 +377,14 @@ saveEdit.addEventListener("click", function() {
     saveTasks();
     renderTasks();
 
+    const savedDate = localStorage.getItem("selectedCalendarDate");
+
+    if (savedDate) {
+        showTasksForDate(savedDate);
+    }
+
+    renderCalendar();
+
     editModal.style.display = "none";
     taskToEdit = null;
 });
@@ -217,11 +398,6 @@ saveTask.addEventListener("click", function() {
         return;
     }
 
-    if (taskToEdit) {
-    taskToEdit.title = title;
-    taskToEdit.description = description;
-    taskToEdit = null;
-} else {
     const task = {
         title: title,
         description: description,
@@ -230,12 +406,12 @@ saveTask.addEventListener("click", function() {
     };
 
     tasks.push(task);
-}
 
 saveTasks();
 renderTasks();
 updateProgress();
 updateMotivation();
+renderCalendar();
 
     taskTitle.value = "";
     taskDescription.value = "";
@@ -259,6 +435,12 @@ confirmDelete.addEventListener("click", function() {
             renderTasks();
             updateProgress();
             updateMotivation();
+            renderCalendar();
+            const savedDate = localStorage.getItem("selectedCalendarDate");
+
+            if (savedDate) {
+                showTasksForDate(savedDate);
+            }
         }
     }
 
@@ -327,6 +509,21 @@ function displayTask(task) {
     
     const newTask = document.createElement("div");
     newTask.className = "task-item";
+    // Блик следует за курсором
+    newTask.addEventListener("pointermove", function(event) {
+        if (event.pointerType !== "mouse") return;
+
+        const rect = newTask.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        newTask.style.setProperty("--mouse-x", x + "px");
+        newTask.style.setProperty("--mouse-y", y + "px");
+    });
+
+    // 3D-наклон карточки при движении мыши
+    
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -524,15 +721,91 @@ function updateMotivation() {
         savePhrase(motivationText.textContent);
     }
 
+
+
+
 function renderTasks() {
     tasksList.innerHTML = "";
 
-    tasks.forEach(function(task) {
+    if (tasks.length === 0) {
+        tasksList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-illustration">
+                    <img src="images/cat.png" alt="Спящий котик">
+                </div>
+                <h3>Пока здесь пусто 💜</h3>
+                <p>Все большие дела начинаются с маленького шага. Добавь свою первую задачу!</p>
+                <button class="empty-state-btn" id="emptyAddTask">
+                    + Добавить задачу
+                </button>
+            </div>
+        `;
+
+        document.getElementById("emptyAddTask")
+            .addEventListener("click", function() {
+                openForm.click();
+            });
+
+        return;
+    }
+
+    const sortedTasks = [...tasks].sort(function(a, b) {
+        // Выполненные задачи отправляем вниз
+        if (a.completed !== b.completed) {
+            return a.completed ? 1 : -1;
+        }
+
+        // Задачи без даты отправляем после задач с датой
+        if (!a.date && b.date) return 1;
+        if (a.date && !b.date) return -1;
+
+        // Если обе задачи без даты
+        if (!a.date && !b.date) return 0;
+
+        // Сортируем даты в формате ДД.ММ.ГГГГ
+        const dateA = a.date.split(".").reverse().join("-");
+        const dateB = b.date.split(".").reverse().join("-");
+
+        return dateA.localeCompare(dateB);
+    });
+
+    sortedTasks.forEach(function(task, index) {
         displayTask(task);
+
+        const taskElement = tasksList.lastElementChild;
+        taskElement.style.animationDelay = (index * 0.08) + "s";
     });
 }
+
+
+
 loadTasks();
 renderTasks();
 updateProgress();
 loadPhrase();
 renderCalendar();
+
+const savedPage = localStorage.getItem("lastPage") || "home";
+showPage(savedPage);
+
+if (savedPage === "calendar") {
+    const savedDate = localStorage.getItem("selectedCalendarDate");
+
+    if (savedDate) {
+        const parts = savedDate.split("-");
+
+        currentYear = Number(parts[0]);
+        currentMonth = Number(parts[1]) - 1;
+
+        renderCalendar();
+        showTasksForDate(savedDate);
+
+        const selectedDay = Number(parts[2]);
+
+        document.querySelectorAll(".calendar-day").forEach(function(dayElement) {
+            if (Number(dayElement.textContent) === selectedDay) {
+                dayElement.classList.add("selected");
+            }
+        });
+    }
+}

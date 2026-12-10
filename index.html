@@ -32,7 +32,27 @@
                 <h2>Добро пожаловать в Lumi!</h2>
                 <p>Маленькими шагами к большим успехам ✨</p>
             </section>
-            
+            <section class="upcoming-section" id="upcomingSection">
+            <div class="section-header">
+                <div>
+                    <h2>Ближайшие задачи</h2>
+                    <p>Вот что тебя ждёт впереди 💜</p>
+                </div>
+            </div>
+            <div class="progress-card">
+            <div class="progress-header">
+                <h3>Твой прогресс ✨</h3>
+                <span id="progressCount">0/0</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="motivationText">Я верю в тебя! 💜</p>
+        </div>
+            <div class="upcoming-list" id="upcomingList"></div>
+        </section>
 <section class="tasks-section" id="tasksSection">
 
     <div class="section-header">
@@ -41,60 +61,32 @@
             <p>Всё начинается с маленького шага</p>
         </div>
 
-        
         <button class="add-task-btn" id="openForm">
             + Добавить задачу
         </button>
-
     </div>
-    <div class="progress-card">
-        <div class="progress-header">
-            <h3>Твой прогресс ✨</h3>
-            <span id="progressCount">0/0</span>
+
+    <div class="tasks-card" id="tasksList"></div>
+
+    <div class="task-form" id="taskForm">
+        <h3>Новая задача</h3>
+
+        <input type="text" id="taskTitle" placeholder="Название задачи">
+
+        <textarea id="taskDescription"
+            placeholder="Описание задачи (необязательно)"></textarea>
+
+        <label for="taskDate">Дата выполнения</label>
+        <input type="date" id="taskDate">
+
+        <div class="form-buttons">
+            <button class="cancel-btn" id="cancelForm">Отмена</button>
+            <button class="save-btn" id="saveTask">Сохранить</button>
         </div>
-
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <p id="motivationText">Я верю в тебя! 💜</p>
-    </div>
-    <div class="tasks-card" id="tasksList">
-        
     </div>
 
-    
-
-<div class="task-form" id="taskForm">
-
-    <h3>Новая задача</h3>
-
-    <input
-        type="text"
-        id="taskTitle"
-        placeholder="Название задачи"
-    >
-
-    <textarea
-        id="taskDescription"
-        placeholder="Описание задачи (необязательно)"
-    ></textarea>
-
-    <label for="taskDate">Дата выполнения</label>
-    <input type="date" id="taskDate">
-
-    <div class="form-buttons">
-        <button class="cancel-btn" id="cancelForm">
-            Отмена
-        </button>
-
-        <button class="save-btn" id="saveTask">
-            Сохранить
-        </button>
-    </div>
-
-</div>
 </section>
+
 <section class="calendar-section" id="calendarSection">
 
     <div class="section-header">
@@ -123,6 +115,13 @@
         </div>
 
         <div class="calendar-days" id="calendarDays"></div>
+
+        <div class="selected-day-tasks">
+            <h3 id="selectedDateTitle">Задачи на выбранный день</h3>
+            <div id="selectedDateTasks">
+                <p>Выбери дату в календаре</p>
+            </div>
+        </div>
 
     </div>
 
