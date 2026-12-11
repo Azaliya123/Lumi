@@ -18,6 +18,20 @@ const tasksList = document.getElementById("tasksList");
 const editModal = document.getElementById("editModal");
 const editTitle = document.getElementById("editTitle");
 const editDescription = document.getElementById("editDescription");
+const editDate = document.getElementById("editDate");
+
+const taskDateButton = document.getElementById("taskDateButton");
+const editDateButton = document.getElementById("editDateButton");
+
+const datePickerModal = document.getElementById("datePickerModal");
+const datePickerMonth = document.getElementById("datePickerMonth");
+const datePickerDays = document.getElementById("datePickerDays");
+
+const datePrevMonth = document.getElementById("datePrevMonth");
+const dateNextMonth = document.getElementById("dateNextMonth");
+const dateClearButton = document.getElementById("dateClearButton");
+const dateTodayButton = document.getElementById("dateTodayButton");
+
 const cancelEdit = document.getElementById("cancelEdit");
 const saveEdit = document.getElementById("saveEdit");
 let tasks = [];
@@ -25,9 +39,76 @@ let taskToDelete = null;
 let taskToEdit = null;
 const homeLink = document.getElementById("homeLink");
 const tasksLink = document.getElementById("tasksLink");
+const viewAllTasks = document.getElementById("viewAllTasks");
 const calendarLink = document.getElementById("calendarLink");
 const designLink = document.getElementById("designLink");
 
+// Фильтр задач
+let currentTaskFilter = "all";
+
+const taskFilterToggle = document.getElementById("taskFilterToggle");
+const taskFilterMenu = document.getElementById("taskFilterMenu");
+const taskFilterLabel = document.getElementById("taskFilterLabel");
+const taskFilterOptions = document.querySelectorAll(".task-filter-option");
+
+// Уведомления Lumi
+function showToast(message) {
+    const toast = document.createElement("div");
+
+    toast.className = "lumi-toast";
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(function() {
+        toast.classList.add("show");
+    }, 10);
+
+    setTimeout(function() {
+        toast.classList.remove("show");
+
+        setTimeout(function() {
+            toast.remove();
+        }, 300);
+    }, 2500);
+}
+
+// Открытие и закрытие меню
+taskFilterToggle.addEventListener("click", function(event) {
+    event.stopPropagation();
+    taskFilterMenu.classList.toggle("show");
+});
+
+// Выбор фильтра
+taskFilterOptions.forEach(function(button) {
+    button.addEventListener("click", function() {
+        currentTaskFilter = button.dataset.filter;
+
+        taskFilterLabel.textContent =
+            currentTaskFilter === "all"
+                ? "Все задачи"
+                : button.textContent.trim();
+
+        taskFilterOptions.forEach(function(option) {
+            option.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        taskFilterMenu.classList.remove("show");
+
+        renderTasks();
+    });
+});
+
+// Закрытие меню при нажатии за его пределами
+document.addEventListener("click", function(event) {
+    if (
+        !taskFilterMenu.contains(event.target) &&
+        !taskFilterToggle.contains(event.target)
+    ) {
+        taskFilterMenu.classList.remove("show");
+    }
+});
 const welcomeCard = document.querySelector(".welcome-card");
 const upcomingSection = document.getElementById("upcomingSection");
 const upcomingList = document.getElementById("upcomingList");
@@ -39,6 +120,192 @@ const prevMonth = document.getElementById("prevMonth");
 const nextMonth = document.getElementById("nextMonth");
 
 let currentDate = new Date();
+
+// Собственный календарь выбора даты Lumi
+
+let datePickerInput = null;
+let datePickerButton = null;
+let datePickerView = new Date();
+
+const pickerMonthNames = [
+    "Январь", "Февраль", "Март",
+    "Апрель", "Май", "Июнь",
+    "Июль", "Август", "Сентябрь",
+    "Октябрь", "Ноябрь", "Декабрь"
+];
+
+// Преобразование даты в формат ГГГГ-ММ-ДД
+function dateToInputValue(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
+}
+
+// Преобразование даты в формат ДД.ММ.ГГГГ
+function formatPickerDate(value) {
+    if (!value) {
+        return "Выбрать дату";
+    }
+
+    const parts = value.split("-");
+
+    return parts[2] + "." + parts[1] + "." + parts[0];
+}
+
+// Обновление надписи на кнопке
+function updateDateButton(input, button) {
+    button.textContent = formatPickerDate(input.value);
+}
+
+// Открытие календаря
+function openDatePicker(input, button) {
+    datePickerInput = input;
+    datePickerButton = button;
+
+    let selectedDate;
+
+    if (input.value) {
+        const parts = input.value.split("-");
+        selectedDate = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        );
+    } else {
+        selectedDate = new Date();
+    }
+
+    datePickerView = new Date(
+        selectedDate.getFullYear(),
+        selectedDate.getMonth(),
+        1
+    );
+
+    renderDatePicker();
+
+    datePickerModal.style.display = "flex";
+}
+
+// Закрытие календаря
+function closeDatePicker() {
+    datePickerModal.style.display = "none";
+
+    datePickerInput = null;
+    datePickerButton = null;
+}
+
+// Выбор даты
+function selectPickerDate(date) {
+    if (!datePickerInput || !datePickerButton) {
+        return;
+    }
+
+    datePickerInput.value = dateToInputValue(date);
+
+    updateDateButton(datePickerInput, datePickerButton);
+
+    closeDatePicker();
+}
+
+// Отрисовка календаря
+function renderDatePicker() {
+    datePickerDays.innerHTML = "";
+
+    const year = datePickerView.getFullYear();
+    const month = datePickerView.getMonth();
+
+    datePickerMonth.textContent =
+        pickerMonthNames[month] + " " + year;
+
+    const firstDay = new Date(year, month, 1);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let startDay = (firstDay.getDay() + 6) % 7;
+
+    // Пустые ячейки перед первым числом
+    for (let i = 0; i < startDay; i++) {
+        const emptyDay = document.createElement("div");
+
+        emptyDay.className = "date-picker-empty";
+
+        datePickerDays.appendChild(emptyDay);
+    }
+
+    const today = dateToInputValue(new Date());
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayButton = document.createElement("button");
+
+        dayButton.type = "button";
+        dayButton.className = "date-picker-day";
+        dayButton.textContent = day;
+
+        const date = new Date(year, month, day);
+        const dateValue = dateToInputValue(date);
+
+        if (dateValue === today) {
+            dayButton.classList.add("today");
+        }
+
+        if (
+            datePickerInput &&
+            datePickerInput.value === dateValue
+        ) {
+            dayButton.classList.add("selected");
+        }
+
+        dayButton.addEventListener("click", function() {
+            selectPickerDate(date);
+        });
+
+        datePickerDays.appendChild(dayButton);
+    }
+}
+
+// Переключение месяцев
+datePrevMonth.addEventListener("click", function() {
+    datePickerView.setMonth(datePickerView.getMonth() - 1);
+    renderDatePicker();
+});
+
+dateNextMonth.addEventListener("click", function() {
+    datePickerView.setMonth(datePickerView.getMonth() + 1);
+    renderDatePicker();
+});
+
+// Выбор сегодняшней даты
+dateTodayButton.addEventListener("click", function() {
+    selectPickerDate(new Date());
+});
+
+// Очистка даты
+dateClearButton.addEventListener("click", function() {
+    if (datePickerInput && datePickerButton) {
+        datePickerInput.value = "";
+        updateDateButton(datePickerInput, datePickerButton);
+    }
+
+    closeDatePicker();
+});
+
+// Закрытие при нажатии за пределами календаря
+datePickerModal.addEventListener("click", function(event) {
+    if (event.target === datePickerModal) {
+        closeDatePicker();
+    }
+});
+
+// Открытие календаря из двух форм
+taskDateButton.addEventListener("click", function() {
+    openDatePicker(taskDate, taskDateButton);
+});
+
+editDateButton.addEventListener("click", function() {
+    openDatePicker(editDate, editDateButton);
+});
+
 let currentMonth = currentDate.getMonth();
 let currentYear = currentDate.getFullYear();
 
@@ -177,6 +444,9 @@ if (dayTasks.length === 0) {
 
             editTitle.value = task.title;
             editDescription.value = task.description;
+            editDate.value = task.date || "";
+
+            updateDateButton(editDate, editDateButton);
 
             editModal.style.display = "flex";
             menu.classList.remove("show");
@@ -249,15 +519,24 @@ function renderCalendar() {
         }
 
         // Проверяем, есть ли задачи на этот день
-        const hasTasks = tasks.some(function(task) {
-            return task.date ===
-                currentYear + "-" +
-                String(currentMonth + 1).padStart(2, "0") + "-" +
-                String(day).padStart(2, "0");
-        });
+        // Считаем количество задач на этот день
+        const dayDate =
+            currentYear + "-" +
+            String(currentMonth + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
 
-        if (hasTasks) {
+        const dayTasksCount = tasks.filter(function(task) {
+            return task.date === dayDate;
+        }).length;
+
+        if (dayTasksCount > 0) {
             dayElement.classList.add("has-task");
+
+            const taskCount = document.createElement("span");
+            taskCount.className = "calendar-task-count";
+            taskCount.textContent = dayTasksCount;
+
+            dayElement.appendChild(taskCount);
         }
 
         dayElement.addEventListener("click", function() {
@@ -317,6 +596,10 @@ tasksLink.addEventListener("click", function(event) {
     showPage("tasks");
 });
 
+viewAllTasks.addEventListener("click", function() {
+    showPage("tasks");
+});
+
 calendarLink.addEventListener("click", function(event) {
     event.preventDefault();
     showPage("calendar");
@@ -347,8 +630,22 @@ openForm.addEventListener("click", function() {
     taskTitle.value = "";
     taskDescription.value = "";
 
-    taskForm.style.display = "block";
+    taskForm.style.display = "flex";
     taskDate.value = "";
+    updateDateButton(taskDate, taskDateButton);
+});
+// Закрытие окна добавления при нажатии вне формы
+taskForm.addEventListener("click", function(event) {
+    if (event.target === taskForm) {
+        taskForm.style.display = "none";
+
+        taskTitle.value = "";
+        taskDescription.value = "";
+        taskDate.value = "";
+
+        updateDateButton(taskDate, taskDateButton);
+        taskToEdit = null;
+    }
 });
 
 cancelForm.addEventListener("click", function() {
@@ -365,21 +662,36 @@ cancelEdit.addEventListener("click", function() {
     editModal.style.display = "none";
     taskToEdit = null;
 });
+// Закрытие редактирования при нажатии вне окна
+editModal.addEventListener("click", function(event) {
+    if (event.target === editModal) {
+        editModal.style.display = "none";
+        taskToEdit = null;
+    }
+});
 
 saveEdit.addEventListener("click", function() {
     const title = editTitle.value;
     const description = editDescription.value;
+    const date = editDate.value;
 
     if (title.trim() === "") {
-        alert("Введите название задачи!");
+        showToast("Введите название задачи!");
+        return;
+    }
+
+    if (!taskToEdit) {
         return;
     }
 
     taskToEdit.title = title;
     taskToEdit.description = description;
+    taskToEdit.date = date;
 
     saveTasks();
     renderTasks();
+    updateProgress();
+    renderCalendar();
 
     const savedDate = localStorage.getItem("selectedCalendarDate");
 
@@ -387,18 +699,18 @@ saveEdit.addEventListener("click", function() {
         showTasksForDate(savedDate);
     }
 
-    renderCalendar();
-
     editModal.style.display = "none";
     taskToEdit = null;
+    showToast("Изменения сохранены! 💜");
 });
+
 
 saveTask.addEventListener("click", function() {
     const title = taskTitle.value;
     const description = taskDescription.value;
 
     if (title.trim() === "") {
-        alert("Введите название задачи!");
+        showToast("Введите название задачи!");
         return;
     }
 
@@ -422,13 +734,20 @@ renderCalendar();
     taskDate.value = "";
 
     taskForm.style.display = "none";
+    showToast("Задача добавлена! 💜");
 });
     
 cancelDelete.addEventListener("click", function() {
     confirmModal.style.display = "none";
     taskToDelete = null;
 });
-
+// Закрытие окна удаления при нажатии вне него
+confirmModal.addEventListener("click", function(event) {
+    if (event.target === confirmModal) {
+        confirmModal.style.display = "none";
+        taskToDelete = null;
+    }
+});
 confirmDelete.addEventListener("click", function() {
     if (taskToDelete) {
         const taskIndex = tasks.indexOf(taskToDelete);
@@ -450,6 +769,7 @@ confirmDelete.addEventListener("click", function() {
 
     confirmModal.style.display = "none";
     taskToDelete = null;
+    showToast("Задача удалена! 💜");
 });
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -584,16 +904,10 @@ function displayTask(task) {
     checkbox.addEventListener("change", function() {
         task.completed = checkbox.checked;
 
-        if (task.completed) {
-            text.style.textDecoration = "line-through";
-        } else {
-            text.style.textDecoration = "none";
-        }
-
         saveTasks();
         updateProgress();
         updateMotivation();
-        updateMotivation();
+        renderTasks();
     });
 
     const taskContent = document.createElement("div");
@@ -648,6 +962,9 @@ editOption.addEventListener("click", function() {
 
     editTitle.value = task.title;
     editDescription.value = task.description;
+    editDate.value = task.date || "";
+    updateDateButton(editDate, editDateButton);
+
 
     editModal.style.display = "flex";
     menu.classList.remove("show");
@@ -801,10 +1118,12 @@ function updateMotivation() {
 
 
 
+
 function renderTasks() {
     renderUpcomingTasks();
     tasksList.innerHTML = "";
 
+    // Если задач вообще нет
     if (tasks.length === 0) {
         tasksList.innerHTML = `
             <div class="empty-state">
@@ -827,24 +1146,49 @@ function renderTasks() {
         return;
     }
 
-    const sortedTasks = [...tasks].sort(function(a, b) {
-        // Выполненные задачи отправляем вниз
+    // Выбираем задачи по фильтру
+    let filteredTasks = tasks;
+
+    if (currentTaskFilter === "active") {
+        filteredTasks = tasks.filter(function(task) {
+            return !task.completed;
+        });
+    }
+
+    if (currentTaskFilter === "completed") {
+        filteredTasks = tasks.filter(function(task) {
+            return task.completed;
+        });
+    }
+
+    // Если в категории нет задач
+    if (filteredTasks.length === 0) {
+        const emptyMessage = document.createElement("div");
+
+        emptyMessage.className = "filter-empty-state";
+
+        if (currentTaskFilter === "active") {
+            emptyMessage.textContent = "Все задачи выполнены! 💜";
+        } else {
+            emptyMessage.textContent = "Здесь пока нет выполненных задач.";
+        }
+
+        tasksList.appendChild(emptyMessage);
+        return;
+    }
+
+    // Сортировка задач
+    const sortedTasks = [...filteredTasks].sort(function(a, b) {
         if (a.completed !== b.completed) {
             return a.completed ? 1 : -1;
         }
 
-        // Задачи без даты отправляем после задач с датой
         if (!a.date && b.date) return 1;
         if (a.date && !b.date) return -1;
 
-        // Если обе задачи без даты
         if (!a.date && !b.date) return 0;
 
-        // Сортируем даты в формате ДД.ММ.ГГГГ
-        const dateA = a.date.split(".").reverse().join("-");
-        const dateB = b.date.split(".").reverse().join("-");
-
-        return dateA.localeCompare(dateB);
+        return a.date.localeCompare(b.date);
     });
 
     sortedTasks.forEach(function(task, index) {
@@ -854,6 +1198,7 @@ function renderTasks() {
         taskElement.style.animationDelay = (index * 0.08) + "s";
     });
 }
+
 
 
 

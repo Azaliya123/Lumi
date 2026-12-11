@@ -61,6 +61,10 @@
                     <h2>Ближайшие задачи</h2>
                     <p>Вот что тебя ждёт впереди 💜</p>
                 </div>
+
+                <button class="view-all-btn" id="viewAllTasks" type="button">
+                    Все задачи →
+                </button>
             </div>
 
             <div class="upcoming-list" id="upcomingList"></div>
@@ -73,36 +77,50 @@
 
 <section class="tasks-section" id="tasksSection">
 
-    <div class="section-header">
-        <div>
-            <h2>Мои задачи</h2>
-            <p>Всё начинается с маленького шага</p>
+    
+
+<div class="section-header">
+    <div>
+        <h2>Мои задачи</h2>
+        <p>Всё начинается с маленького шага</p>
+    </div>
+
+    <button class="add-task-btn" id="openForm">
+        + Добавить задачу
+    </button>
+</div>
+
+<div class="task-filter-row">
+    <div class="task-filter-wrap">
+
+        <button class="task-filter-toggle" id="taskFilterToggle" type="button">
+            <span id="taskFilterLabel">Все задачи</span>
+            <span>⌄</span>
+        </button>
+
+        <div class="task-filter-menu" id="taskFilterMenu">
+            <button class="task-filter-option active" data-filter="all" type="button">
+                Все задачи
+            </button>
+
+            <button class="task-filter-option" data-filter="active" type="button">
+                Активные
+            </button>
+
+            <button class="task-filter-option" data-filter="completed" type="button">
+                Выполненные
+            </button>
         </div>
 
-        <button class="add-task-btn" id="openForm">
-            + Добавить задачу
-        </button>
     </div>
+</div>
+
+
 
     <div class="tasks-card" id="tasksList"></div>
 
-    <div class="task-form" id="taskForm">
-        <h3>Новая задача</h3>
 
-        <input type="text" id="taskTitle" placeholder="Название задачи">
-
-        <textarea id="taskDescription"
-            placeholder="Описание задачи (необязательно)"></textarea>
-
-        <label for="taskDate">Дата выполнения</label>
-        <input type="date" id="taskDate">
-
-        <div class="form-buttons">
-            <button class="cancel-btn" id="cancelForm">Отмена</button>
-            <button class="save-btn" id="saveTask">Сохранить</button>
-        </div>
-    </div>
-
+    
 </section>
 
 <section class="calendar-section" id="calendarSection">
@@ -147,53 +165,167 @@
         </main>
 
     </div>
-    <div class="modal-overlay" id="confirmModal">
+
+<!-- Окно добавления задачи -->
+<div class="modal-overlay" id="taskForm">
+    <div class="modal task-form-modal">
+
+        <div class="task-form-heading">
+            <div class="modal-icon">✦</div>
+            <div>
+                <h3>Новая задача</h3>
+            </div>
+        </div>
+
+        <div class="task-form-fields">
+            <label for="taskTitle">Название задачи</label>
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Например, подготовить проект"
+            >
+
+            <label for="taskDescription">
+                Описание
+                <span class="optional-label">необязательно</span>
+            </label>
+            <textarea
+                id="taskDescription"
+                placeholder="Добавь подробности, если нужно..."
+            ></textarea>
+
+           <label>Дата выполнения</label>
+
+            <input type="hidden" id="taskDate">
+
+            <button type="button" class="date-picker-trigger" id="taskDateButton">
+                <icon-placeholder></icon-placeholder>
+                <span>Выбрать дату</span>
+                <span class="date-picker-arrow">⌄</span>
+            </button>
+        </div>
+
+        <div class="form-buttons">
+            <button class="cancel-btn" id="cancelForm" type="button">
+                Отмена
+            </button>
+            <button class="save-btn" id="saveTask" type="button">
+                Сохранить задачу
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Окно подтверждения удаления -->
+<div class="modal-overlay" id="confirmModal">
     <div class="modal">
         <div class="modal-icon">✦</div>
 
         <h3>Удалить задачу?</h3>
-
         <p>Ты уверена, что хочешь удалить эту задачу?</p>
 
         <div class="modal-buttons">
-            <button class="cancel-btn" id="cancelDelete">
+            <button class="cancel-btn" id="cancelDelete" type="button">
                 Отмена
             </button>
-
-            <button class="delete-confirm-btn" id="confirmDelete">
+            <button class="delete-confirm-btn" id="confirmDelete" type="button">
                 Удалить
             </button>
         </div>
     </div>
 </div>
-    <div class="modal-overlay" id="editModal">
-    <div class="modal">
-        <div class="modal-icon">✎</div>
 
-        <h3>Редактировать задачу</h3>
+<!-- Окно редактирования задачи -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal task-form-modal">
 
-        <input
-            type="text"
-            id="editTitle"
-            placeholder="Название задачи"
-        >
+        <div class="task-form-heading">
+            <div class="modal-icon">✎</div>
+            <div>
+                <h3>Редактировать задачу</h3>
+            </div>
+        </div>
 
-        <textarea
-            id="editDescription"
-            placeholder="Описание задачи"
-        ></textarea>
+        <div class="task-form-fields">
+            <label for="editTitle">Название задачи</label>
+            <input
+                type="text"
+                id="editTitle"
+                placeholder="Название задачи"
+            >
 
-        <div class="modal-buttons">
-            <button class="cancel-btn" id="cancelEdit">
+            <label for="editDescription">Описание</label>
+            <textarea
+                id="editDescription"
+                placeholder="Описание задачи (необязательно)"
+            ></textarea>
+            <label>Дата выполнения</label>
+
+            <input type="hidden" id="editDate">
+
+            <button
+                type="button"
+                class="date-picker-trigger"
+                id="editDateButton">
+                Выбрать дату
+            </button>
+        </div>
+
+        <div class="form-buttons">
+            <button class="cancel-btn" id="cancelEdit" type="button">
                 Отмена
             </button>
-
-            <button class="save-btn" id="saveEdit">
+            <button class="save-btn" id="saveEdit" type="button">
                 Сохранить
             </button>
         </div>
+
     </div>
 </div>
+
+
+<!-- Собственный календарь Lumi -->
+<div class="modal-overlay" id="datePickerModal">
+
+    <div class="modal date-picker-modal">
+
+        <div class="date-picker-header">
+            <button type="button" id="datePrevMonth">‹</button>
+
+            <h3 id="datePickerMonth"></h3>
+
+            <button type="button" id="dateNextMonth">›</button>
+        </div>
+
+        <div class="date-picker-weekdays">
+            <span>Пн</span>
+            <span>Вт</span>
+            <span>Ср</span>
+            <span>Чт</span>
+            <span>Пт</span>
+            <span>Сб</span>
+            <span>Вс</span>
+        </div>
+
+        <div class="date-picker-days" id="datePickerDays"></div>
+
+        <div class="date-picker-actions">
+
+            <button type="button" id="dateClearButton">
+                Очистить
+            </button>
+
+            <button type="button" id="dateTodayButton">
+                Сегодня
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
     <script src="script.js"></script>
 </body>
 </html>

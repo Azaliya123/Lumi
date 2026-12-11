@@ -3,11 +3,29 @@
     box-sizing: border-box;
 }
 
+/* Основная палитра Lumi */
+:root {
+    --bg-main: #f8f5fc;
+    --bg-card: #ffffff;
+
+    --color-primary: #9b82c4;
+    --color-primary-hover: #876bb3;
+    --color-primary-light: #f0eafa;
+
+    --text-main: #393344;
+    --text-heading: #514663;
+    --text-muted: #958b9e;
+
+    --border-color: #eee7f5;
+
+    --shadow-soft: 0 8px 25px rgba(210, 170, 200, 0.15);
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f8f5fc;
-    color: #393344;
+    background-color: var(--bg-main);
+    color: var(--text-main);
 }
 
 .app {
@@ -17,13 +35,13 @@ body {
 
 .sidebar {
     width: 240px;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     padding: 30px 20px;
-    border-right: 1px solid #eee7f5;
+    border-right: 1px solid var(--border-color);
 }
 
 .logo {
-    color: #9b82c4;
+    color: var(--color-primary);
     font-size: 32px;
     margin: 0 0 40px;
 }
@@ -58,20 +76,20 @@ nav a.active {
 }
 
 .header p {
-    color: #958b9e;
+    color: var(--text-muted);
 }
 
 .welcome-card {
-    background-color: #ffffff;
-    border: 1px solid #f0e8f5;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 24px;
     padding: 30px;
     margin-top: 25px;
-    box-shadow: 0 8px 25px rgba(210, 170, 200, 0.15);
+    box-shadow: var(--shadow-soft);
 }
 
 .welcome-card h2 {
-    color: #9b82c4;
+    color: var(--color-primary);
     margin-top: 0;
 }
 
@@ -91,17 +109,17 @@ nav a.active {
 }
 
 .section-header h2 {
-    color: #514663;
+    color: var(--text-heading);
     margin-bottom: 8px;
 }
 
 .section-header p {
-    color: #958b9e;
+    color: var(--text-muted);
     margin-top: 0;
 }
 
 .add-task-btn {
-    background-color: #9b82c4;
+    background-color: var(--color-primary);
     color: white;
     border: none;
     border-radius: 12px;
@@ -111,7 +129,7 @@ nav a.active {
 }
 
 .add-task-btn:hover {
-    background-color: #876bb3;
+    background-color: var(--color-primary-hover);
 }
 
 .tasks-card {
@@ -119,7 +137,7 @@ nav a.active {
     border: 1px solid #f0e8f5;
     border-radius: 20px;
     padding: 15px 25px;
-    box-shadow: 0 8px 25px rgba(210, 170, 200, 0.12);
+    box-shadow: var(--shadow-soft);
 }
 
 .task-item {
@@ -199,7 +217,7 @@ nav a.active {
 }
 
 .save-btn {
-    background-color: #9b82c4;
+    background-color: var(--color-primary);
     color: white;
 }
 .delete-btn {
@@ -281,12 +299,12 @@ nav a.active {
 }
 
 .delete-confirm-btn {
-    background-color: #9b82c4;
+    background-color: var(--color-primary);
     color: white;
 }
 
 .delete-confirm-btn:hover {
-    background-color: #876bb3;
+    background-color: var(--color-primary-hover);
 }
 
 .modal-buttons .cancel-btn {
@@ -1187,4 +1205,793 @@ nav a.active {
 
 .upcoming-section {
     margin-top: 20px;
+}
+
+/* Кнопка перехода ко всем задачам */
+
+.view-all-btn {
+    padding: 6px 0;
+    border: none;
+    background: transparent;
+
+    color: #9279b3;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.view-all-btn:hover {
+    color: #70558f;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .view-all-btn {
+        font-size: 12px;
+    }
+}
+
+/* Количество задач в календаре */
+
+.calendar-day {
+    position: relative;
+}
+
+.calendar-task-count {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: #eee6f6;
+    color: #80689f;
+
+    font-size: 10px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+
+/* Расположение фильтра над списком */
+
+.task-filter-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px 0 12px;
+}
+
+.task-filter-wrap {
+    position: relative;
+}
+
+/* Фильтр в виде обычной надписи */
+
+.task-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 2px;
+
+    border: none;
+    background: transparent;
+
+    color: #927fa9;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.task-filter-toggle:hover {
+    color: #705b8b;
+}
+
+/* Выпадающее меню */
+
+/* Выпадающее меню фильтра */
+
+.task-filter-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 1000;
+
+    width: 150px;
+    padding: 5px;
+
+    background: #ffffff;
+    border: 1px solid #eee8f5;
+    border-radius: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.task-filter-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.task-filter-option {
+    display: block;
+    width: 100%;
+
+    padding: 9px 10px;
+
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #71677d;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(-4px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.task-filter-menu.show .task-filter-option {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.task-filter-option:hover,
+.task-filter-option.active {
+    background: #f8f5fc;
+    color: #806b9a;
+}
+
+
+/* Новое оформление окна создания задачи */
+
+#taskForm {
+    padding: 20px;
+    backdrop-filter: blur(3px);
+}
+
+#taskForm .task-form-modal {
+    width: 440px;
+    max-width: 100%;
+    padding: 32px;
+
+    border: 1px solid #eee8f5;
+    border-radius: 24px;
+
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(57, 51, 68, 0.10);
+
+    text-align: left;
+}
+
+/* Заголовок окна */
+
+.task-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.task-form-heading .modal-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    margin: 0;
+
+    border-radius: 14px;
+    background: #f4effa;
+    color: #9279b3;
+
+    font-size: 21px;
+}
+
+.task-form-heading h3 {
+    margin: 0 0 5px;
+    color: #493d5b;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.task-form-heading p {
+    margin: 0;
+    color: #958b9e;
+    font-size: 13px;
+}
+
+/* Поля формы */
+
+.task-form-fields {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-form-fields label {
+    margin-bottom: 9px;
+
+    color: #514663;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.optional-label {
+    margin-left: 5px;
+    color: #a99bb8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.task-form-fields input,
+.task-form-fields textarea {
+    width: 100%;
+    margin: 0 0 21px;
+    padding: 13px 14px;
+
+    border: 1px solid #eae4f0;
+    border-radius: 11px;
+
+    background: #ffffff;
+    color: #393344;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease;
+}
+
+.task-form-fields input:focus,
+.task-form-fields textarea:focus {
+    outline: none;
+    border-color: #b9a2d8;
+}
+
+.task-form-fields input::placeholder,
+.task-form-fields textarea::placeholder {
+    color: #b0a7ba;
+}
+
+.task-form-fields textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.task-form-fields input[type="date"] {
+    color: #756a80;
+}
+
+/* Кнопки */
+
+#taskForm .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#taskForm .form-buttons button {
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#taskForm .cancel-btn {
+    background: #f5f2f8;
+    color: #766b83;
+}
+
+#taskForm .save-btn {
+    background: #9b82c4;
+    color: #ffffff;
+}
+
+#taskForm .save-btn:hover {
+    background: #876bb3;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 480px) {
+    #taskForm .task-form-modal {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .task-form-heading h3 {
+        font-size: 19px;
+    }
+
+    #taskForm .form-buttons button {
+        padding: 12px 13px;
+    }
+}
+
+/* Исправляем расположение стрелочек в задачах */
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.task-header > span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-arrow {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Выравнивание стрелочки и меню задачи */
+
+.task-item {
+    align-items: flex-start;
+}
+
+.task-content {
+    min-width: 0;
+}
+
+.task-header {
+    min-height: 32px;
+    align-items: center;
+}
+
+.task-arrow {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+}
+
+.menu-wrapper {
+    align-self: flex-start;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Финальная настройка заголовка окна добавления */
+
+#taskForm .task-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+#taskForm .task-form-heading .modal-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    margin: 0;
+
+    border-radius: 13px;
+    background: #f4effa;
+    color: #9279b3;
+    font-size: 21px;
+}
+
+#taskForm .task-form-heading h3 {
+    margin: 0 0 5px;
+    text-align: left;
+    color: #493d5b;
+    font-size: 20px;
+}
+
+#taskForm .task-form-heading p {
+    margin: 0;
+    color: #958b9e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Поля формы */
+
+#taskForm .task-form-fields {
+    display: flex;
+    flex-direction: column;
+}
+
+#taskForm .task-form-fields label {
+    margin-bottom: 8px;
+    color: #514663;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#taskForm .task-form-fields input,
+#taskForm .task-form-fields textarea {
+    margin-bottom: 19px;
+    border-radius: 11px;
+    border-color: #eae4f0;
+}
+
+#taskForm .task-form-fields textarea {
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+/* Кнопки окна добавления задачи */
+
+#taskForm .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#taskForm .form-buttons button {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    transition: background-color 0.2s ease;
+}
+
+#taskForm .cancel-btn {
+    background: #f7f4fa;
+    color: #766b83;
+    border: 1px solid #eee8f5;
+}
+
+#taskForm .save-btn {
+    background: #9b82c4;
+    color: #ffffff;
+    border: 1px solid #9b82c4;
+}
+
+#taskForm .save-btn:hover {
+    background: #876bb3;
+}
+
+
+/* Оформление окна редактирования */
+
+#editModal .task-form-modal {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 32px;
+    border: 1px solid #eee8f5;
+    border-radius: 24px;
+
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(57, 51, 68, 0.10);
+    text-align: left;
+}
+
+#editModal .task-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+#editModal .task-form-heading .modal-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    margin: 0;
+
+    border-radius: 13px;
+    background: #f4effa;
+    color: #9279b3;
+    font-size: 21px;
+}
+
+#editModal .task-form-heading h3 {
+    margin: 0;
+    color: #493d5b;
+    font-size: 20px;
+    text-align: left;
+}
+
+#editModal .task-form-fields {
+    display: flex;
+    flex-direction: column;
+}
+
+#editModal .task-form-fields label {
+    margin-bottom: 8px;
+    color: #514663;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#editModal .task-form-fields input,
+#editModal .task-form-fields textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 19px;
+    padding: 13px 14px;
+
+    border: 1px solid #eae4f0;
+    border-radius: 11px;
+
+    background: #ffffff;
+    color: #393344;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#editModal .task-form-fields input:focus,
+#editModal .task-form-fields textarea:focus {
+    outline: none;
+    border-color: #b9a2d8;
+}
+
+#editModal .task-form-fields textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+#editModal .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#editModal .form-buttons button {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    #editModal .task-form-modal {
+        padding: 25px 20px;
+    }
+}
+/* Собственный календарь выбора даты */
+
+#datePickerModal .date-picker-modal {
+    width: 360px;
+    max-width: calc(100% - 32px);
+    padding: 26px;
+    border-radius: 22px;
+    background: #ffffff;
+}
+
+.date-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+#datePickerMonth {
+    font-size: 17px;
+    font-weight: 600;
+    color: #393344;
+}
+
+#datePrevMonth,
+#dateNextMonth {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 11px;
+    background: #f5f1fa;
+    color: #8066a8;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#datePrevMonth:hover,
+#dateNextMonth:hover {
+    background: #ebe3f5;
+}
+
+.date-picker-weekdays,
+.date-picker-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.date-picker-weekdays {
+    margin-bottom: 10px;
+    color: #a49aaf;
+    font-size: 12px;
+}
+
+.date-picker-day,
+.date-picker-empty {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.date-picker-day {
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #393344;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.date-picker-day:hover {
+    background: #f1ebf8;
+}
+
+.date-picker-day.today {
+    border: 1px solid #b9a3d6;
+    color: #8066a8;
+}
+
+.date-picker-day.selected {
+    background: #9b82c4;
+    color: #ffffff;
+}
+
+.date-picker-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#dateClearButton,
+#dateTodayButton {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#dateClearButton {
+    background: #f5f1fa;
+    color: #796b89;
+}
+
+#dateTodayButton {
+    background: #eee7f6;
+    color: #755b9c;
+}
+
+#dateClearButton:hover {
+    background: #ebe4f2;
+}
+
+#dateTodayButton:hover {
+    background: #e5daf1;
+}
+
+.date-picker-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e8ddf2;
+    border-radius: 12px;
+    background: #f7f3fb;
+    color: #665778;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.date-picker-trigger:hover {
+    background: #f0e9f7;
+    border-color: #d8c8e8;
+}
+
+.date-picker-arrow {
+    margin-left: auto;
+    color: #a99ab9;
+    font-size: 18px;
+}
+/* Анимация появления страниц Lumi */
+
+.welcome-card,
+#upcomingSection,
+#tasksSection,
+#calendarSection {
+    animation: lumiPageAppear 0.3s ease;
+}
+
+@keyframes lumiPageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Уведомления Lumi */
+.lumi-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+
+    padding: 13px 20px;
+    background: #ffffff;
+    color: #716184;
+    border: 1px solid #e9e0f2;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(80, 60, 110, 0.12);
+
+    font-size: 14px;
+
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lumi-toast.show {
+    opacity: 1;
+    transform: translateY(0);
 }
