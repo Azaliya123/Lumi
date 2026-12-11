@@ -4,12 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+
     <title>Lumi — твой планировщик</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app">
+
 
         <aside class="sidebar">
             <h1 class="logo">Lumi</h1>
@@ -32,14 +36,12 @@
                 <h2>Добро пожаловать в Lumi!</h2>
                 <p>Маленькими шагами к большим успехам ✨</p>
             </section>
-            <section class="upcoming-section" id="upcomingSection">
-            <div class="section-header">
-                <div>
-                    <h2>Ближайшие задачи</h2>
-                    <p>Вот что тебя ждёт впереди 💜</p>
-                </div>
-            </div>
-            <div class="progress-card">
+            
+<section class="upcoming-section" id="upcomingSection">
+
+    <div class="dashboard-grid">
+
+        <div class="progress-card">
             <div class="progress-header">
                 <h3>Твой прогресс ✨</h3>
                 <span id="progressCount">0/0</span>
@@ -51,8 +53,24 @@
 
             <p id="motivationText">Я верю в тебя! 💜</p>
         </div>
+
+        <div class="upcoming-panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>Ближайшие задачи</h2>
+                    <p>Вот что тебя ждёт впереди 💜</p>
+                </div>
+            </div>
+
             <div class="upcoming-list" id="upcomingList"></div>
-        </section>
+
+        </div>
+
+    </div>
+
+</section>
+
 <section class="tasks-section" id="tasksSection">
 
     <div class="section-header">

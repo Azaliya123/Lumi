@@ -858,3 +858,333 @@ nav a.active {
 .task-item.completed .task-date {
     color: #aaa4b2;
 }
+
+
+/* Дополнительная мобильная адаптация Lumi */
+
+@media (max-width: 768px) {
+
+    /* Навигация */
+    nav {
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        flex-shrink: 0;
+    }
+
+    /* Карточки задач */
+    .task-item {
+        align-items: flex-start;
+    }
+
+    .task-content {
+        min-width: 0;
+    }
+
+    .task-header {
+        min-width: 0;
+    }
+
+    .task-header > span:first-child {
+        overflow-wrap: anywhere;
+    }
+
+    .task-item p {
+        overflow-wrap: anywhere;
+        margin-left: 0;
+    }
+
+    /* Форма добавления */
+    .task-form {
+        padding: 18px;
+    }
+
+    .form-buttons {
+        flex-wrap: wrap;
+    }
+
+    .form-buttons button {
+        flex: 1;
+    }
+
+    /* Модальные окна */
+    .modal {
+        width: calc(100% - 32px);
+        max-width: 350px;
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: 16px;
+    }
+
+    /* Календарь */
+    .calendar-card {
+        padding: 16px 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 5px;
+    }
+
+    .calendar-weekdays {
+        font-size: 12px;
+    }
+
+    .calendar-day {
+        min-height: 42px;
+        border-radius: 10px;
+        padding: 2px;
+    }
+
+    .calendar-empty {
+        min-height: 42px;
+    }
+
+    /* Задачи в календаре */
+    .calendar-task-item {
+        padding: 12px;
+    }
+}
+
+/* Новое оформление главной страницы Lumi */
+
+.welcome-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 190px;
+    padding: 34px 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    border: 1px solid rgba(155, 130, 196, 0.18);
+    border-radius: 26px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #ffffff 0%,
+            #f7f2fc 48%,
+            #ece3f7 100%
+        );
+
+    box-shadow: 0 12px 32px rgba(80, 57, 110, 0.07);
+}
+
+/* Мягкое декоративное свечение */
+.welcome-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 250px;
+    height: 250px;
+
+    right: 35px;
+    top: -110px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(190, 166, 224, 0.42),
+        rgba(190, 166, 224, 0)
+    );
+
+    pointer-events: none;
+}
+
+/* Декоративная звёздочка */
+.welcome-card::after {
+    content: "✦";
+
+    position: absolute;
+    right: 38px;
+    bottom: 20px;
+
+    color: #aa91cf;
+    opacity: 0.65;
+    font-size: 42px;
+
+    pointer-events: none;
+}
+
+/* Содержимое карточки */
+.welcome-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-card h1,
+.welcome-card h2 {
+    color: #493d5b;
+    letter-spacing: -0.5px;
+}
+
+.welcome-card p {
+    color: #776b86;
+    line-height: 1.65;
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+    .welcome-card {
+        min-height: 160px;
+        padding: 24px;
+        border-radius: 22px;
+    }
+
+    .welcome-card::before {
+        right: -100px;
+    }
+
+    .welcome-card::after {
+        right: 18px;
+        bottom: 12px;
+        font-size: 30px;
+    }
+}
+
+
+
+/* Исправление отображения меню задач */
+
+.task-item {
+    position: relative;
+}
+
+.task-item:focus-within {
+    z-index: 20;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.task-menu {
+    z-index: 1000;
+}
+
+/* Обновлённое оформление прогресса Lumi */
+
+/* Количество выполненных задач */
+#progressCount {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    background-color: #f1ebf8;
+    color: #735c91;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Полоса прогресса */
+#progressFill {
+    background: linear-gradient(
+        90deg,
+        #cbb7e5,
+        #9b82c4
+    );
+
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Мотивационная фраза */
+#motivationText {
+    color: #82738f;
+    line-height: 1.6;
+}
+
+
+/* Новая композиция главной страницы */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.progress-card {
+    margin: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.upcoming-panel {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #eee8f5;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.upcoming-panel .section-header {
+    margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .upcoming-panel {
+        padding: 20px;
+    }
+}
+
+/* Задачи на главной странице */
+
+.upcoming-task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid #eee8f5;
+}
+
+.upcoming-task-item:last-child {
+    border-bottom: none;
+}
+
+.upcoming-task-title {
+    min-width: 0;
+    color: #393344;
+    overflow-wrap: anywhere;
+}
+
+.upcoming-task-date {
+    flex-shrink: 0;
+    color: #927fa9;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.upcoming-empty {
+    color: #82738f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* Расстояние между приветствием и блоками главной */
+
+.upcoming-section {
+    margin-top: 20px;
+}

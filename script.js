@@ -29,6 +29,8 @@ const calendarLink = document.getElementById("calendarLink");
 const designLink = document.getElementById("designLink");
 
 const welcomeCard = document.querySelector(".welcome-card");
+const upcomingSection = document.getElementById("upcomingSection");
+const upcomingList = document.getElementById("upcomingList");
 const tasksSection = document.getElementById("tasksSection");
 const calendarSection = document.getElementById("calendarSection");
 const monthTitle = document.getElementById("monthTitle");
@@ -50,7 +52,9 @@ if (savedCalendarMonth !== null && savedCalendarYear !== null) {
 
 function showPage(page) {
     localStorage.setItem("lastPage", page);
+
     welcomeCard.style.display = "none";
+    upcomingSection.style.display = "none";
     tasksSection.style.display = "none";
     calendarSection.style.display = "none";
 
@@ -61,7 +65,7 @@ function showPage(page) {
 
     if (page === "home") {
         welcomeCard.style.display = "block";
-        tasksSection.style.display = "block";
+        upcomingSection.style.display = "block";
         homeLink.classList.add("active");
     }
 
@@ -506,9 +510,13 @@ document.addEventListener("click", function() {
     });
 
 function displayTask(task) {
-    
+
     const newTask = document.createElement("div");
     newTask.className = "task-item";
+
+    if (task.completed) {
+        newTask.classList.add("completed");
+    }
     // Блик следует за курсором
     newTask.addEventListener("pointermove", function(event) {
         if (event.pointerType !== "mouse") return;
@@ -584,6 +592,7 @@ function displayTask(task) {
 
         saveTasks();
         updateProgress();
+        updateMotivation();
         updateMotivation();
     });
 
@@ -709,6 +718,74 @@ function updateProgress() {
 
     progressFill.style.width = percentage + "%";
 }
+
+function renderUpcomingTasks() {
+    upcomingList.innerHTML = "";
+
+    // Получаем сегодняшнюю дату в формате ГГГГ-ММ-ДД
+    const today = new Date();
+
+    const todayString =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    // Выбираем только невыполненные задачи с датой
+    const upcomingTasks = tasks
+        .filter(function(task) {
+            return !task.completed &&
+                task.date &&
+                task.date >= todayString;
+        })
+        .sort(function(a, b) {
+            return a.date.localeCompare(b.date);
+        });
+
+    // Если ближайших задач нет
+    if (upcomingTasks.length === 0) {
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.className = "upcoming-empty";
+        emptyMessage.textContent =
+            "Пока нет ближайших задач. Добавь задачу с датой 💜";
+
+        upcomingList.appendChild(emptyMessage);
+        return;
+    }
+
+    // Показываем максимум четыре задачи
+    upcomingTasks.slice(0, 4).forEach(function(task) {
+        const item = document.createElement("div");
+        item.className = "upcoming-task-item";
+
+        const title = document.createElement("span");
+        title.className = "upcoming-task-title";
+        title.textContent = task.title;
+
+        const date = document.createElement("span");
+        date.className = "upcoming-task-date";
+
+        const parts = task.date.split("-");
+        date.textContent = parts[2] + "." + parts[1] + "." + parts[0];
+
+        item.appendChild(title);
+        item.appendChild(date);
+
+        upcomingList.appendChild(item);
+    });
+
+    // Показываем, сколько задач осталось
+    const remaining = upcomingTasks.length - 4;
+
+    if (remaining > 0) {
+        const more = document.createElement("p");
+
+        more.className = "upcoming-empty";
+        more.textContent = "И ещё " + remaining + " задач в твоём списке";
+
+        upcomingList.appendChild(more);
+    }
+}
 function updateMotivation() {
         if (tasks.length > 0 && tasks.every(function(task) {
             return task.completed;
@@ -725,6 +802,7 @@ function updateMotivation() {
 
 
 function renderTasks() {
+    renderUpcomingTasks();
     tasksList.innerHTML = "";
 
     if (tasks.length === 0) {
@@ -808,4 +886,12 @@ if (savedPage === "calendar") {
             }
         });
     }
+}
+
+// Подключение Lumi к Telegram Mini Apps
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
 }
