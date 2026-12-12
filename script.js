@@ -114,6 +114,7 @@ const upcomingSection = document.getElementById("upcomingSection");
 const upcomingList = document.getElementById("upcomingList");
 const tasksSection = document.getElementById("tasksSection");
 const calendarSection = document.getElementById("calendarSection");
+const designSection = document.getElementById("designSection");
 const monthTitle = document.getElementById("monthTitle");
 const calendarDays = document.getElementById("calendarDays");
 const prevMonth = document.getElementById("prevMonth");
@@ -324,6 +325,7 @@ function showPage(page) {
     upcomingSection.style.display = "none";
     tasksSection.style.display = "none";
     calendarSection.style.display = "none";
+    designSection.style.display = "none";
 
     homeLink.classList.remove("active");
     tasksLink.classList.remove("active");
@@ -344,6 +346,11 @@ function showPage(page) {
     if (page === "calendar") {
         calendarSection.style.display = "block";
         calendarLink.classList.add("active");
+    }
+
+    if (page === "design") {
+        designSection.style.display = "block";
+        designLink.classList.add("active");
     }
 }
 
@@ -624,6 +631,57 @@ calendarLink.addEventListener("click", function(event) {
         });
     }
 });
+
+// Переход на страницу оформления
+designLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    showPage("design");
+});
+
+// Система тем Lumi
+
+const themeCards = document.querySelectorAll(".theme-card");
+
+function applyTheme(theme) {
+    const availableThemes = [
+        "lavender",
+        "pink",
+        "green",
+        "blue",
+        "dark"
+    ];
+
+    if (!availableThemes.includes(theme)) {
+        theme = "lavender";
+    }
+
+    if (theme === "lavender") {
+        document.documentElement.removeAttribute("data-theme");
+    } else {
+        document.documentElement.dataset.theme = theme;
+    }
+
+    localStorage.setItem("lumiTheme", theme);
+
+    themeCards.forEach(function(card) {
+        card.classList.toggle(
+            "active",
+            card.dataset.themeChoice === theme
+        );
+    });
+}
+
+// Выбор темы по нажатию на карточку
+themeCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+        applyTheme(card.dataset.themeChoice);
+    });
+});
+
+// Восстановление сохранённой темы
+const savedTheme = localStorage.getItem("lumiTheme") || "lavender";
+applyTheme(savedTheme);
+
 openForm.addEventListener("click", function() {
     taskToEdit = null;
 
