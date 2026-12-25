@@ -1,134 +1,115 @@
 
-* {
+/* ================================
+   ОСНОВА И ЦВЕТОВАЯ ПАЛИТРА LUMI
+================================ */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Основная палитра Lumi */
 :root {
     --bg-main: #f8f5fc;
+    --bg-card: #ffffff;
+    --bg-soft: #f5f0fa;
+    --bg-soft-hover: #f0e9f7;
+    --bg-input: #f7f3fb;
+    --bg-button-muted: #f1edf5;
+    --bg-lavender: #f4effa;
+    --bg-calendar: #faf8fd;
+    --bg-selected: #e4d7f2;
+    --bg-completed: #e9f4ed;
+    --bg-completed-card: #faf9fc;
+    --bg-delete: #f8eff8;
+    --bg-delete-hover: #f2dcef;
+    --bg-modal-icon: #f2eafb;
+    --bg-date-picker: #f5f1fa;
+    --bg-date-picker-hover: #ebe3f5;
+    --bg-date-picker-active: #e5daf1;
+    --bg-date-trigger-hover: #f0e9f7;
+    --bg-task-cancel: #f7f4fa;
+
+    --bg-welcome-gradient: #f7f2fc;
+    --bg-welcome-gradient-end: #ece3f7;
 
     --color-primary: #9b82c4;
     --color-primary-hover: #876bb3;
     --color-primary-light: #f0eafa;
+    --color-decoration: #aa91cf;
+    --color-progress-gradient: #cbb7e5;
 
     --text-main: #393344;
     --text-heading: #514663;
+    --text-modal-heading: #493d5b;
     --text-muted: #958b9e;
-
-    --nav-text: #777080;
-    --nav-active: #8c70b8;
-    --border-color: #eee7f5;
-        /* Дополнительные оттенки интерфейса */
-    --bg-soft: #f5f0fa;
-    --bg-soft-hover: #f0e9f7;
-
-    --border-soft: #eae4f0;
-    --border-focus: #b9a2d8;
-
     --text-secondary: #766b83;
     --text-placeholder: #b0a7ba;
-        /* Дополнительные оттенки */
-    --bg-input: #f7f3fb;
-    --bg-button-muted: #f1edf5;
-    --bg-lavender: #f4effa;
-
     --text-purple: #795b9b;
     --text-purple-muted: #9279b3;
     --text-purple-dark: #8066a8;
-
-        /* Дополнительные цвета календаря и карточек */
-    --bg-calendar: #faf8fd;
-    --bg-selected: #e4d7f2;
-    --bg-completed: #e9f4ed;
-
-    --border-calendar: #f0eaf5;
-    --border-selected: #8b68b2;
-
+    --text-button: #6e637a;
+    --text-delete: #b58ab5;
     --text-completed: #648b70;
     --text-task-muted: #9992a3;
-
-        /* Цвета форм и дополнительных элементов */
-    --border-input: #e5dced;
-    --text-button: #6e637a;
-    --bg-delete: #f8eff8;
-    --text-delete: #b58ab5;
-    --bg-delete-hover: #f2dcef;
-
-    --bg-modal-icon: #f2eafb;
-    --text-modal-heading: #493d5b;
-
-    --bg-completed-card: #faf9fc;
     --text-completed-muted: #aaa4b2;
-    --bg-card: #ffffff;
-
-        /* Затемнение фона модальных окон */
-    --bg-overlay: rgba(57, 51, 68, 0.35);
-
-    /* Декоративное свечение приветственной карточки */
-    --welcome-glow: rgba(190, 166, 224, 0.42);
-
-        /* Дополнительные цвета календаря */
-    --border-calendar-hover: #cbb8df;
-    --border-today: #c5addf;
-    --dot-today: #b99bd5;
-    --border-date-today: #b9a3d6;
-
-    --bg-date-picker: #f5f1fa;
-    --bg-date-picker-hover: #ebe3f5;
-    --bg-date-picker-active: #e5daf1;
-
-    --text-date-picker: #796b89;
-    --text-date-picker-active: #755b9c;
-    --text-date-picker-muted: #a49aaf;
-
-        /* Дополнительные цвета интерфейса */
-    --border-selected-day: #f0e8f5;
-    --border-empty-state: #ded2ec;
-
-    --bg-welcome-gradient: #f7f2fc;
-    --bg-welcome-gradient-end: #ece3f7;
     --text-welcome: #776b86;
-    --color-decoration: #aa91cf;
-
     --text-progress: #735c91;
-    --color-progress-gradient: #cbb7e5;
-
-        /* Цвета текста и элементов интерфейса */
     --text-upcoming-date: #927fa9;
     --text-view-all-hover: #70558f;
     --text-filter-hover: #705b8b;
     --text-filter-option: #71677d;
     --text-filter-active: #806b9a;
     --text-calendar-count: #80689f;
-
     --text-optional: #a99bb8;
     --text-date-input: #756a80;
-
-        /* Цвета календаря выбора даты и уведомлений */
     --text-date-weekday: #a49aaf;
-    --bg-date-trigger-hover: #f0e9f7;
-    --border-date-trigger: #e8ddf2;
-    --border-date-trigger-hover: #d8c8e8;
+    --text-date-picker: #796b89;
+    --text-date-picker-active: #755b9c;
+    --text-date-picker-muted: #a49aaf;
     --text-date-trigger: #665778;
     --text-date-arrow: #a99ab9;
-
     --text-toast: #716184;
+
+    --nav-text: #777080;
+    --nav-active: #8c70b8;
+
+    --border-color: #eee7f5;
+    --border-soft: #eae4f0;
+    --border-focus: #b9a2d8;
+    --border-input: #e5dced;
+    --border-calendar: #f0eaf5;
+    --border-selected: #8b68b2;
+    --border-selected-day: #f0e8f5;
+    --border-empty-state: #ded2ec;
+    --border-calendar-hover: #cbb8df;
+    --border-today: #c5addf;
+    --border-date-today: #b9a3d6;
+    --border-date-trigger: #e8ddf2;
+    --border-date-trigger-hover: #d8c8e8;
     --border-toast: #e9e0f2;
-
-    --bg-task-cancel: #f7f4fa;
-
-
-
-    /* Декоративные границы */
     --border-welcome: rgba(155, 130, 196, 0.18);
 
-    /* Цвета фона модальных окон */
+    --dot-today: #b99bd5;
+
+    --welcome-glow: rgba(190, 166, 224, 0.42);
+
+    --bg-overlay: rgba(57, 51, 68, 0.35);
+
     --shadow-modal: 0 10px 35px rgba(120, 90, 150, 0.2);
     --shadow-task-menu: 0 5px 20px rgba(120, 90, 150, 0.15);
     --shadow-welcome: 0 12px 32px rgba(80, 57, 110, 0.07);
     --shadow-modal-form: 0 12px 40px rgba(57, 51, 68, 0.10);
     --shadow-toast: 0 5px 20px rgba(80, 60, 110, 0.12);
     --shadow-soft: 0 8px 25px rgba(210, 170, 200, 0.15);
+}
+
+/* ================================
+   ОБЩИЕ СТИЛИ
+================================ */
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -141,9 +122,11 @@ body {
 .app {
     display: flex;
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .sidebar {
+    flex-shrink: 0;
     width: 240px;
     background-color: var(--bg-card);
     padding: 30px 20px;
@@ -163,10 +146,13 @@ nav {
 }
 
 nav a {
+    display: flex;
+    align-items: center;
     text-decoration: none;
     color: var(--nav-text);
     padding: 13px;
     border-radius: 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 nav a:hover,
@@ -177,6 +163,7 @@ nav a.active {
 
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 35px 45px;
 }
 
@@ -189,32 +176,15 @@ nav a.active {
     color: var(--text-muted);
 }
 
-.welcome-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 30px;
-    margin-top: 25px;
-    box-shadow: var(--shadow-soft);
-}
-
-.welcome-card h2 {
-    color: var(--color-primary);
-    margin-top: 0;
-}
-
-.welcome-card p {
-    color: var(--text-muted);
-}
-
-.tasks-section {
-    margin-top: 35px;
-}
+/* ================================
+   ЗАГОЛОВКИ И КНОПКИ
+================================ */
 
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 20px;
 }
 
@@ -229,6 +199,7 @@ nav a.active {
 }
 
 .add-task-btn {
+    flex-shrink: 0;
     background-color: var(--color-primary);
     color: var(--bg-card);
     border: none;
@@ -236,10 +207,97 @@ nav a.active {
     padding: 13px 18px;
     font-size: 14px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .add-task-btn:hover {
     background-color: var(--color-primary-hover);
+}
+
+/* ================================
+   ПРИВЕТСТВЕННАЯ КАРТОЧКА
+================================ */
+
+.welcome-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 190px;
+    padding: 34px 38px;
+    margin-top: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    border: 1px solid var(--border-welcome);
+    border-radius: 26px;
+
+    background: linear-gradient(
+        115deg,
+        var(--bg-card) 0%,
+        var(--bg-welcome-gradient) 48%,
+        var(--bg-welcome-gradient-end) 100%
+    );
+
+    box-shadow: var(--shadow-welcome);
+}
+
+.welcome-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 250px;
+    height: 250px;
+    right: 35px;
+    top: -110px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        var(--welcome-glow),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.welcome-card::after {
+    content: "✦";
+    position: absolute;
+    right: 38px;
+    bottom: 20px;
+    color: var(--color-decoration);
+    opacity: 0.65;
+    font-size: 42px;
+    pointer-events: none;
+}
+
+.welcome-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-card h1,
+.welcome-card h2 {
+    color: var(--text-modal-heading);
+    letter-spacing: -0.5px;
+}
+
+.welcome-card p {
+    color: var(--text-welcome);
+    line-height: 1.65;
+}
+
+/* ================================
+   СЕКЦИИ И СПИСКИ ЗАДАЧ
+================================ */
+
+.tasks-section {
+    margin-top: 35px;
+    overflow: visible;
 }
 
 .tasks-card {
@@ -251,8 +309,9 @@ nav a.active {
 }
 
 .task-item {
+    position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
     padding: 18px 5px;
     border-bottom: 1px solid var(--border-color);
@@ -262,11 +321,37 @@ nav a.active {
     border-bottom: none;
 }
 
+.task-item:focus-within {
+    z-index: 20;
+}
+
 .task-item input {
+    flex-shrink: 0;
     accent-color: var(--color-primary);
     width: 17px;
     height: 17px;
+    margin-top: 7px;
     cursor: pointer;
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+}
+
+.task-header > span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .task-item span:not(.task-arrow) {
@@ -274,95 +359,411 @@ nav a.active {
     font-size: 15px;
 }
 
-.task-content {
-    flex: 1;
-}
-
 .task-item p {
     color: var(--text-muted);
     font-size: 13px;
     line-height: 1.5;
-    margin: 8px 0 0 29px;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
 }
 
-
-.task-form h3 {
-    color: var(--text-heading);
-    margin-top: 0;
-}
-
-.task-form input,
-.task-form textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid var(--border-input);
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-}
-
-.task-form textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.form-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.form-buttons button {
-    padding: 11px 18px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.cancel-btn {
-    background-color: var(--bg-button-muted);
-    color: var(--text-button);
-}
-
-.save-btn {
-    background-color: var(--color-primary);
-    color: var(--bg-card);
-}
-.delete-btn {
-    align-self: flex-start;
-    background-color: var(--bg-delete);
-    color: var(--text-delete);
-    border: none;
-    border-radius: 10px;
+.task-arrow {
+    flex: 0 0 32px;
     width: 32px;
     height: 32px;
-    font-size: 20px;
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background-color: var(--bg-soft);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.task-arrow::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    transform: rotate(45deg);
+}
+
+/* Выполненные задачи */
+
+.task-card.completed {
+    background-color: var(--bg-completed-card);
+    opacity: 0.7;
+}
+
+.task-card.completed .task-title {
+    color: var(--text-task-muted);
+    text-decoration: line-through;
+}
+
+.task-card.completed .task-description {
+    color: var(--text-completed-muted);
+}
+
+.task-item.completed {
+    background-color: var(--bg-completed-card);
+    opacity: 0.75;
+}
+
+.task-item.completed .task-content > div > span:first-child {
+    color: var(--text-task-muted);
+}
+
+.task-item.completed .task-date {
+    color: var(--text-completed-muted);
+}
+
+/* ================================
+   МЕНЮ ЗАДАЧ
+================================ */
+
+.menu-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.menu-btn,
+.edit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--bg-soft);
+    color: var(--color-primary);
+
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-btn {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.edit-btn {
+    font-size: 18px;
+}
+
+.menu-btn:hover,
+.edit-btn:hover {
+    background-color: var(--color-primary-light);
+}
+
+.task-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    width: 155px;
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 6px;
+
+    box-shadow: var(--shadow-task-menu);
+    z-index: 1000;
+}
+
+.task-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-menu button {
+    border: none;
+    background: none;
+    padding: 10px;
+    text-align: left;
+    color: var(--text-heading);
+    border-radius: 8px;
     cursor: pointer;
 }
 
-.delete-btn:hover {
-    background-color: var(--bg-delete-hover);
+.task-menu button:hover {
+    background-color: var(--bg-soft);
 }
-/* Окно подтверждения удаления */
+
+.task-menu button:last-child {
+    color: var(--text-delete);
+}
+
+/* ================================
+   ФИЛЬТР ЗАДАЧ
+================================ */
+
+.task-filter-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px 0 12px;
+}
+
+.task-filter-wrap {
+    position: relative;
+}
+
+.task-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+
+    color: var(--text-upcoming-date);
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.task-filter-toggle:hover {
+    color: var(--text-filter-hover);
+}
+
+.task-filter-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 1000;
+
+    width: 150px;
+    padding: 5px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.task-filter-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.task-filter-option {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+
+    color: var(--text-filter-option);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.task-filter-option:hover,
+.task-filter-option.active {
+    background: var(--bg-soft);
+    color: var(--text-filter-active);
+}
+
+/* ================================
+   ПРОГРЕСС
+================================ */
+
+.progress-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-header h3 {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: 17px;
+}
+
+#progressCount {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: var(--color-primary-light);
+    color: var(--text-progress);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background-color: var(--color-primary-light);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill,
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--color-progress-gradient),
+        var(--color-primary)
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#motivationText {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 14px 0 0;
+}
+
+/* ================================
+   ГЛАВНАЯ — БЛИЖАЙШИЕ ЗАДАЧИ
+================================ */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.dashboard-grid .progress-card {
+    margin: 0;
+    height: 100%;
+}
+
+.upcoming-panel {
+    min-width: 0;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+.upcoming-panel .section-header {
+    margin-bottom: 16px;
+}
+
+.upcoming-task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-primary-light);
+}
+
+.upcoming-task-item:last-child {
+    border-bottom: none;
+}
+
+.upcoming-task-title {
+    min-width: 0;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+.upcoming-task-date {
+    flex-shrink: 0;
+    color: var(--text-upcoming-date);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.upcoming-empty {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.upcoming-section {
+    margin-top: 20px;
+}
+
+.view-all-btn {
+    padding: 6px 0;
+    border: none;
+    background: transparent;
+    color: var(--text-purple-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.view-all-btn:hover {
+    color: var(--text-view-all-hover);
+    text-decoration: underline;
+}
+
+/* ================================
+   ФОРМЫ И МОДАЛЬНЫЕ ОКНА
+================================ */
 
 .modal-overlay {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     background-color: var(--bg-overlay);
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    padding: 16px;
 }
 
 .modal {
-    background-color: var(--bg-card);
     width: 350px;
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+
+    background-color: var(--bg-card);
     padding: 30px;
     border-radius: 24px;
     text-align: center;
@@ -422,1065 +823,25 @@ nav a.active {
     color: var(--text-button);
 }
 
-
-.task-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-}
-
-.task-content {
-    flex: 1;
-}
-
-.task-arrow {
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background-color: var(--bg-soft);
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.task-arrow::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-right: 2px solid var(--color-primary);
-    border-bottom: 2px solid var(--color-primary);
-    transform: rotate(45deg);
-}
-
-.progress-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.progress-header h3 {
-    margin: 0;
-    color: var(--text-heading);
-    font-size: 17px;
-}
-
-#progressCount {
-    color: var(--color-primary);
-    font-weight: bold;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 9px;
-    background-color:var(--color-primary-light);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    width: 0%;
-    height: 100%;
-    background-color: var(--color-primary);
-    border-radius: 10px;
-    transition: width 0.3s ease;
-}
-
-#motivationText {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin: 14px 0 0;
-}
-.edit-btn {
-    background-color: var(--bg-soft);
-    color: var(--color-primary);
-    border: none;
-    border-radius: 10px;
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
-    cursor: pointer;
-    position: relative;
-    z-index: 2;
-}
-
-.edit-btn:hover {
-    background-color: var(--color-primary-light);
-}
-
-.task-form {
-    display: none;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 25px;
-    margin-top: 20px;
-}
-.tasks-section {
-    overflow: visible !important;
-}
-
-.task-form {
-    position: relative;
-    z-index: 10;
-}
-.menu-wrapper {
-    position: relative;
-}
-
-.menu-btn {
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 10px;
-    background-color: var(--bg-soft);
-    color: var(--color-primary);
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.menu-btn:hover {
-    background-color: var(--color-primary-light);
-}
-
-.task-menu {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 38px;
-    width: 155px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 6px;
-    box-shadow: var(--shadow-task-menu);
-    z-index: 20;
-}
-
-.task-menu.show {
-    display: flex;
-    flex-direction: column;
-}
-
-.task-menu button {
-    border: none;
-    background: none;
-    padding: 10px;
-    text-align: left;
-    color: var(--text-heading);
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.task-menu button:hover {
-    background-color: var(--bg-soft);
-}
-
-.task-menu button:last-child {
+.delete-btn {
+    align-self: flex-start;
+    background-color: var(--bg-delete);
     color: var(--text-delete);
-}
-#editModal input,
-#editModal textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid var(--border-input);
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-}
-
-#editModal textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-.calendar-section {
-    display: none;
-}
-
-.calendar-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 25px;
-}
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.calendar-header h3 {
-    color: var(--text-heading);
-}
-
-.calendar-header button {
     border: none;
-    background-color: var(--bg-soft);
-    color: var(--color-primary);
     border-radius: 10px;
-    width: 35px;
-    height: 35px;
+    width: 32px;
+    height: 32px;
     font-size: 20px;
     cursor: pointer;
 }
 
-.calendar-weekdays,
-.calendar-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 10px;
-    text-align: center;
+.delete-btn:hover {
+    background-color: var(--bg-delete-hover);
 }
 
-.calendar-weekdays {
-    color: var(--text-muted);
-    margin-bottom: 15px;
-}
-
-.calendar-days {
-    color: var(--text-heading);
-}
-
-
-.calendar-day {
-    position: relative;
-    min-height: 58px;
-    border: 1px solid var(--border-calendar);
-    border-radius: 14px;
-    background-color: var(--bg-card);
-    color: var(--text-heading);
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.calendar-day:hover {
-    background-color: var(--bg-main);
-    border-color: var(--border-calendar-hover);
-    transform: translateY(-2px);
-}
-
-
-/* Сегодняшняя дата */
-.calendar-day.today {
-    position: relative;
-    background-color: var(--color-primary-light);
-    border: 1px solid var(--border-today);
-    color: var(--text-purple);
-    font-weight: 700;
-}
-
-/* Маленькая отметка сегодняшнего дня */
-.calendar-day.today::before {
-    content: "";
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    width: 6px;
-    height: 6px;
-    background-color: var(--dot-today);
-    border-radius: 50%;
-}
-
-/* Выбранная дата */
-.calendar-day.selected {
-    background-color: var(--bg-card);
-    border: 2px solid var(--border-selected);
-    color: var(--text-purple);
-    font-weight: 700;
-    box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-/* Сегодня + выбранная дата */
-.calendar-day.today.selected {
-    background-color: var(--bg-selected);
-    border: 2px solid var(--border-selected);
-    box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-
-.calendar-day.has-task::after {
-    content: "";
-    position: absolute;
-    bottom: 7px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 5px;
-    height: 5px;
-    background-color: var(--color-primary);
-    border-radius: 50%;
-}
-
-.calendar-empty {
-    min-height: 58px;
-}
-
-
-.selected-day-tasks {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-selected-day);
-}
-
-.selected-day-tasks h3 {
-    color: var(--text-heading);
-    font-size: 17px;
-    margin: 0 0 15px;
-}
-
-.selected-day-tasks p {
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-
-
-
-
- .calendar-task-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    background-color: var(--bg-calendar);
-    border: 1px solid var(--border-calendar);
-    border-radius: 12px;
-}
-
-.calendar-task-item > span:first-child {
-    flex: 1;
-    min-width: 0;
-    color: var(--text-heading);
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.calendar-task-item > span:nth-child(2) {
-    flex-shrink: 0;
-    margin-left: auto;
-    font-size: 12px;
-    padding: 6px 10px;
-    border-radius: 8px;
-}
-
-.calendar-task-completed {
-    background-color: var(--bg-completed);
-    color: var(--text-completed);
-}
-
-.calendar-task-pending {
-    background-color: var(--color-primary-light);
-    color: var(--color-primary-hover);
-}
-
-.calendar-task-item .menu-wrapper {
-    flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
-    .app {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 15px 20px;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    nav {
-        flex-direction: row;
-        overflow-x: auto;
-        gap: 8px;
-    }
-
-    nav a {
-        white-space: nowrap;
-        padding: 10px 15px;
-        font-size: 14px;
-    }
-
-    .main-content {
-        padding: 20px;
-        width: 100%;
-    }
-
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .modal {
-        width: 90%;
-        margin: 0 20px;
-    }
-
-    .calendar-day {
-        min-height: 45px;
-        font-size: 12px;
-    }
-
-    .calendar-task-item {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .task-item {
-        gap: 10px;
-    }
-}
-
-.empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 35px 20px;
-    background-color: var(--bg-card);
-    border: 1px dashed var(--border-empty-state);
-    border-radius: 20px;
-    margin-top: 20px;
-}
-
-.empty-state svg {
-    margin-bottom: 12px;
-}
-
-.empty-state h3 {
-    color: var(--text-heading);
-    font-size: 19px;
-    margin: 8px 0;
-}
-
-.empty-state p {
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 300px;
-    margin: 5px 0 18px;
-}
-
-.empty-state-btn {
-    background-color: var(--color-primary);
-    color: var(--bg-card);
-    border: none;
-    border-radius: 12px;
-    padding: 12px 20px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.empty-state-btn:hover {
-    background-color: var(--color-primary-hover);
-    transform: translateY(-2px);
-}
-
-.calendar-empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-.calendar-cat {
-    font-size: 58px;
-    margin-bottom: 10px;
-}
-
-.calendar-empty-state h3 {
-    color: var(--text-heading);
-    font-size: 17px;
-    margin: 5px 0 8px;
-}
-
-.calendar-empty-state p {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin: 0;
-    line-height: 1.5;
-}
-
-.calendar-cat {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-.calendar-cat img {
-    display: block;
-    width: 240px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-
-
-.empty-state {
-    background: transparent;
-    border: none;
-    padding: 35px 20px;
-    margin: 0;
-}
-
-.empty-state-illustration {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-.empty-state-illustration img {
-    width: 180px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.empty-state-btn {
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-.task-card.completed {
-    background-color: var(--bg-completed-card);
-    opacity: 0.7;
-}
-
-.task-card.completed .task-title {
-    color: var(--text-task-muted);
-    text-decoration: line-through;
-}
-
-.task-card.completed .task-description {
-    color: var(--text-completed-muted);
-}
-.task-item.completed {
-    background-color: var(--bg-completed-card);
-    opacity: 0.75;
-}
-
-.task-item.completed .task-content > div > span:first-child {
-    color: var(--text-task-muted);
-}
-
-.task-item.completed .task-date {
-    color: var(--text-completed-muted);
-}
-
-
-/* Дополнительная мобильная адаптация Lumi */
-
-@media (max-width: 768px) {
-
-    /* Навигация */
-    nav {
-        scrollbar-width: none;
-    }
-
-    nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    nav a {
-        flex-shrink: 0;
-    }
-
-    /* Карточки задач */
-    .task-item {
-        align-items: flex-start;
-    }
-
-    .task-content {
-        min-width: 0;
-    }
-
-    .task-header {
-        min-width: 0;
-    }
-
-    .task-header > span:first-child {
-        overflow-wrap: anywhere;
-    }
-
-    .task-item p {
-        overflow-wrap: anywhere;
-        margin-left: 0;
-    }
-
-    /* Форма добавления */
-    .task-form {
-        padding: 18px;
-    }
-
-    .form-buttons {
-        flex-wrap: wrap;
-    }
-
-    .form-buttons button {
-        flex: 1;
-    }
-
-    /* Модальные окна */
-    .modal {
-        width: calc(100% - 32px);
-        max-width: 350px;
-        max-height: 90vh;
-        overflow-y: auto;
-        margin: 16px;
-    }
-
-    /* Календарь */
-    .calendar-card {
-        padding: 16px 12px;
-    }
-
-    .calendar-weekdays,
-    .calendar-days {
-        gap: 5px;
-    }
-
-    .calendar-weekdays {
-        font-size: 12px;
-    }
-
-    .calendar-day {
-        min-height: 42px;
-        border-radius: 10px;
-        padding: 2px;
-    }
-
-    .calendar-empty {
-        min-height: 42px;
-    }
-
-    /* Задачи в календаре */
-    .calendar-task-item {
-        padding: 12px;
-    }
-}
-
-/* Новое оформление главной страницы Lumi */
-
-.welcome-card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    min-height: 190px;
-    padding: 34px 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-
-    border: 1px solid var(--border-welcome);
-    border-radius: 26px;
-
-    background:
-        linear-gradient(
-            115deg,
-            var(--bg-card) 0%,
-            var(--bg-welcome-gradient) 48%,
-            	var(--bg-welcome-gradient-end) 100%
-        );
-
-    box-shadow: var(--shadow-welcome);
-}
-
-/* Мягкое декоративное свечение */
-.welcome-card::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    width: 250px;
-    height: 250px;
-
-    right: 35px;
-    top: -110px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        var(--welcome-glow),
-        rgba(190, 166, 224, 0)
-    );
-
-    pointer-events: none;
-}
-
-/* Декоративная звёздочка */
-.welcome-card::after {
-    content: "✦";
-
-    position: absolute;
-    right: 38px;
-    bottom: 20px;
-
-    color: var(--color-decoration);
-    opacity: 0.65;
-    font-size: 42px;
-
-    pointer-events: none;
-}
-
-/* Содержимое карточки */
-.welcome-card > * {
-    position: relative;
-    z-index: 1;
-}
-
-.welcome-card h1,
-.welcome-card h2 {
-    color: var(--text-modal-heading);
-    letter-spacing: -0.5px;
-}
-
-.welcome-card p {
-    color:var(--text-welcome);
-    line-height: 1.65;
-}
-
-/* Мобильная версия */
-@media (max-width: 768px) {
-    .welcome-card {
-        min-height: 160px;
-        padding: 24px;
-        border-radius: 22px;
-    }
-
-    .welcome-card::before {
-        right: -100px;
-    }
-
-    .welcome-card::after {
-        right: 18px;
-        bottom: 12px;
-        font-size: 30px;
-    }
-}
-
-
-
-/* Исправление отображения меню задач */
-
-.task-item {
-    position: relative;
-}
-
-.task-item:focus-within {
-    z-index: 20;
-}
-
-.menu-wrapper {
-    position: relative;
-}
-
-.task-menu {
-    z-index: 1000;
-}
-
-/* Обновлённое оформление прогресса Lumi */
-
-/* Количество выполненных задач */
-#progressCount {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 6px 12px;
-    border-radius: 20px;
-
-    background-color:var(--color-primary-light);
-    color: var(--text-progress);
-
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* Полоса прогресса */
-#progressFill {
-    background: linear-gradient(
-        90deg,
-        var(--color-progress-gradient),
-        var(--color-primary)
-    );
-
-    border-radius: 20px;
-    transition: width 0.4s ease;
-}
-
-/* Мотивационная фраза */
-#motivationText {
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-
-
-/* Новая композиция главной страницы */
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
-    gap: 20px;
-    align-items: stretch;
-}
-
-.progress-card {
-    margin: 0;
-    height: 100%;
-    box-sizing: border-box;
-}
-
-.upcoming-panel {
-    min-width: 0;
-    padding: 24px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    box-sizing: border-box;
-}
-
-.upcoming-panel .section-header {
-    margin-bottom: 16px;
-}
-
-@media (max-width: 768px) {
-    .dashboard-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
-    .upcoming-panel {
-        padding: 20px;
-    }
-}
-
-/* Задачи на главной странице */
-
-.upcoming-task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-
-    padding: 13px 0;
-    border-bottom: 1px solid var(--color-primary-light);
-}
-
-.upcoming-task-item:last-child {
-    border-bottom: none;
-}
-
-.upcoming-task-title {
-    min-width: 0;
-    color: var(--text-main);
-    overflow-wrap: anywhere;
-}
-
-.upcoming-task-date {
-    flex-shrink: 0;
-    color: var(--text-upcoming-date);
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.upcoming-empty {
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-/* Расстояние между приветствием и блоками главной */
-
-.upcoming-section {
-    margin-top: 20px;
-}
-
-/* Кнопка перехода ко всем задачам */
-
-.view-all-btn {
-    padding: 6px 0;
-    border: none;
-    background: transparent;
-
-    color: var(--text-purple-muted);
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.view-all-btn:hover {
-    color:var(--text-view-all-hover);
-    text-decoration: underline;
-}
-
-@media (max-width: 480px) {
-    .view-all-btn {
-        font-size: 12px;
-    }
-}
-
-/* Количество задач в календаре */
-
-.calendar-day {
-    position: relative;
-}
-
-.calendar-task-count {
-    position: absolute;
-    right: 4px;
-    bottom: 3px;
-
-    min-width: 15px;
-    height: 15px;
-    padding: 0 3px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
-    background: var(--color-primary-light);
-    color: var(--text-calendar-count);
-
-    font-size: 10px;
-    line-height: 1;
-    pointer-events: none;
-}
-
-
-/* Расположение фильтра над списком */
-
-.task-filter-row {
-    display: flex;
-    justify-content: flex-end;
-    margin: 4px 0 12px;
-}
-
-.task-filter-wrap {
-    position: relative;
-}
-
-/* Фильтр в виде обычной надписи */
-
-.task-filter-toggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    padding: 4px 2px;
-
-    border: none;
-    background: transparent;
-
-    color: var(--text-upcoming-date);
-    font-size: 13px;
-
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.task-filter-toggle:hover {
-    color: var(--text-filter-hover);
-}
-
-/* Выпадающее меню */
-
-/* Выпадающее меню фильтра */
-
-.task-filter-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 1000;
-
-    width: 150px;
-    padding: 5px;
-
-    background: var(--bg-card);
-    border: 1px solid var(--color-primary-light);
-    border-radius: 10px;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    pointer-events: none;
-
-    transition:
-        opacity 0.2s ease,
-        transform 0.2s ease,
-        visibility 0.2s ease;
-}
-
-.task-filter-menu.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-.task-filter-option {
-    display: block;
-    width: 100%;
-
-    padding: 9px 10px;
-
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-
-    color: 	var(--text-filter-option);
-    font-size: 13px;
-    text-align: left;
-
-    cursor: pointer;
-
-    opacity: 0;
-    transform: translateY(-4px);
-
-    transition:
-        opacity 0.2s ease,
-        transform 0.2s ease,
-        background 0.2s ease,
-        color 0.2s ease;
-}
-
-.task-filter-menu.show .task-filter-option {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.task-filter-option:hover,
-.task-filter-option.active {
-    background: var(--bg-main);
-    color: var(--text-filter-active);
-}
-
-
-/* Новое оформление окна создания задачи */
+/* ================================
+   ОКНО СОЗДАНИЯ ЗАДАЧИ
+================================ */
 
 #taskForm {
     padding: 20px;
@@ -1490,54 +851,55 @@ nav a.active {
 #taskForm .task-form-modal {
     width: 440px;
     max-width: 100%;
-    padding: 32px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
 
+    padding: 32px;
     border: 1px solid var(--color-primary-light);
     border-radius: 24px;
 
     background: var(--bg-card);
     box-shadow: var(--shadow-modal-form);
-
     text-align: left;
 }
 
-/* Заголовок окна */
-
-.task-form-heading {
+.task-form-heading,
+#taskForm .task-form-heading,
+#editModal .task-form-heading {
     display: flex;
     align-items: center;
     gap: 14px;
     margin-bottom: 28px;
 }
 
-.task-form-heading .modal-icon {
-    width: 44px;
-    height: 44px;
+#taskForm .task-form-heading .modal-icon,
+#editModal .task-form-heading .modal-icon {
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
-
     margin: 0;
-
-    border-radius: 14px;
+    border-radius: 13px;
     background: var(--bg-lavender);
     color: var(--text-purple-muted);
-
     font-size: 21px;
 }
 
-.task-form-heading h3 {
+.task-form-heading h3,
+#taskForm .task-form-heading h3,
+#editModal .task-form-heading h3 {
     margin: 0 0 5px;
     color: var(--text-modal-heading);
-    font-size: 21px;
-    font-weight: 600;
+    font-size: 20px;
+    text-align: left;
 }
 
-.task-form-heading p {
+.task-form-heading p,
+#taskForm .task-form-heading p {
     margin: 0;
     color: var(--text-muted);
     font-size: 13px;
+    line-height: 1.5;
 }
-
-/* Поля формы */
 
 .task-form-fields {
     display: flex;
@@ -1545,8 +907,7 @@ nav a.active {
 }
 
 .task-form-fields label {
-    margin-bottom: 9px;
-
+    margin-bottom: 8px;
     color: var(--text-heading);
     font-size: 13px;
     font-weight: 600;
@@ -1562,7 +923,7 @@ nav a.active {
 .task-form-fields input,
 .task-form-fields textarea {
     width: 100%;
-    margin: 0 0 21px;
+    margin: 0 0 19px;
     padding: 13px 14px;
 
     border: 1px solid var(--border-soft);
@@ -1589,7 +950,7 @@ nav a.active {
 }
 
 .task-form-fields textarea {
-    min-height: 105px;
+    min-height: 100px;
     resize: vertical;
     line-height: 1.5;
 }
@@ -1598,188 +959,30 @@ nav a.active {
     color: var(--text-date-input);
 }
 
-/* Кнопки */
-
-#taskForm .form-buttons {
+.form-buttons {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 5px;
 }
 
-#taskForm .form-buttons button {
-    padding: 12px 17px;
+.form-buttons button {
+    padding: 11px 18px;
+    border: none;
     border-radius: 10px;
-    font-size: 13px;
     cursor: pointer;
 }
 
-#taskForm .cancel-btn {
-    background: var(--bg-task-cancel);
-    color: var(--text-secondary);
+.cancel-btn {
+    background-color: var(--bg-button-muted);
+    color: var(--text-button);
 }
 
-#taskForm .save-btn {
-    background: var(--color-primary);
+.save-btn {
+    background-color: var(--color-primary);
     color: var(--bg-card);
 }
 
-#taskForm .save-btn:hover {
-    background: var(--color-primary-hover);
-}
-
-/* Адаптация для телефона */
-
-@media (max-width: 480px) {
-    #taskForm .task-form-modal {
-        padding: 25px 20px;
-        border-radius: 20px;
-    }
-
-    .task-form-heading h3 {
-        font-size: 19px;
-    }
-
-    #taskForm .form-buttons button {
-        padding: 12px 13px;
-    }
-}
-
-/* Исправляем расположение стрелочек в задачах */
-
-.task-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.task-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-width: 0;
-}
-
-.task-header > span:first-child {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.task-arrow {
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
-    margin-left: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Выравнивание стрелочки и меню задачи */
-
-.task-item {
-    align-items: flex-start;
-}
-
-.task-content {
-    min-width: 0;
-}
-
-.task-header {
-    min-height: 32px;
-    align-items: center;
-}
-
-.task-arrow {
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-}
-
-.menu-wrapper {
-    align-self: flex-start;
-}
-
-.menu-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    line-height: 1;
-}
-
-/* Финальная настройка заголовка окна добавления */
-
-#taskForm .task-form-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-#taskForm .task-form-heading .modal-icon {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    margin: 0;
-
-    border-radius: 13px;
-    background: var(--bg-lavender);
-    color: var(--text-purple-muted);
-    font-size: 21px;
-}
-
-#taskForm .task-form-heading h3 {
-    margin: 0 0 5px;
-    text-align: left;
-    color: var(--text-modal-heading);
-    font-size: 20px;
-}
-
-#taskForm .task-form-heading p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* Поля формы */
-
-#taskForm .task-form-fields {
-    display: flex;
-    flex-direction: column;
-}
-
-#taskForm .task-form-fields label {
-    margin-bottom: 8px;
-    color: var(--text-heading);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-#taskForm .task-form-fields input,
-#taskForm .task-form-fields textarea {
-    margin-bottom: 19px;
-    border-radius: 11px;
-    border-color: var(--border-soft);
-}
-
-#taskForm .task-form-fields textarea {
-    min-height: 100px;
-    line-height: 1.5;
-}
-
-/* Кнопки окна добавления задачи */
-
 #taskForm .form-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
     margin-top: 8px;
 }
 
@@ -1807,13 +1010,14 @@ nav a.active {
     background: var(--color-primary-hover);
 }
 
-
-/* Оформление окна редактирования */
+/* ================================
+   ОКНО РЕДАКТИРОВАНИЯ
+================================ */
 
 #editModal .task-form-modal {
     width: 440px;
-    max-width: calc(100% - 32px);
-    max-height: 90vh;
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
     overflow-y: auto;
 
     padding: 32px;
@@ -1823,25 +1027,6 @@ nav a.active {
     background: var(--bg-card);
     box-shadow: var(--shadow-modal-form);
     text-align: left;
-}
-
-#editModal .task-form-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-#editModal .task-form-heading .modal-icon {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    margin: 0;
-
-    border-radius: 13px;
-    background: var(--bg-lavender);
-    color: var(--text-purple-muted);
-    font-size: 21px;
 }
 
 #editModal .task-form-heading h3 {
@@ -1866,7 +1051,6 @@ nav a.active {
 #editModal .task-form-fields input,
 #editModal .task-form-fields textarea {
     width: 100%;
-    box-sizing: border-box;
     margin-bottom: 19px;
     padding: 13px 14px;
 
@@ -1905,16 +1089,16 @@ nav a.active {
     font-size: 13px;
 }
 
-@media (max-width: 480px) {
-    #editModal .task-form-modal {
-        padding: 25px 20px;
-    }
-}
-/* Собственный календарь выбора даты */
+/* ================================
+   ВЫБОР ДАТЫ
+================================ */
 
 #datePickerModal .date-picker-modal {
     width: 360px;
-    max-width: calc(100% - 32px);
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+
     padding: 26px;
     border-radius: 22px;
     background: var(--bg-card);
@@ -1924,6 +1108,7 @@ nav a.active {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     margin-bottom: 22px;
 }
 
@@ -1935,6 +1120,7 @@ nav a.active {
 
 #datePrevMonth,
 #dateNextMonth {
+    flex-shrink: 0;
     width: 34px;
     height: 34px;
     border: none;
@@ -1943,7 +1129,7 @@ nav a.active {
     color: var(--text-purple-dark);
     font-size: 20px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s ease;
 }
 
 #datePrevMonth:hover,
@@ -1954,7 +1140,7 @@ nav a.active {
 .date-picker-weekdays,
 .date-picker-days {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
     text-align: center;
 }
@@ -1978,11 +1164,11 @@ nav a.active {
     color: var(--text-main);
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .date-picker-day:hover {
-    background:var(--color-primary-light);
+    background: var(--color-primary-light);
 }
 
 .date-picker-day.today {
@@ -1998,18 +1184,23 @@ nav a.active {
 .date-picker-actions {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
 }
 
 #dateClearButton,
 #dateTodayButton {
+    flex: 1 1 120px;
+    min-width: 0;
+    min-height: 40px;
     padding: 10px 16px;
+
     border: none;
     border-radius: 11px;
     font-size: 13px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s ease;
 }
 
 #dateClearButton {
@@ -2018,7 +1209,7 @@ nav a.active {
 }
 
 #dateTodayButton {
-    background:var(--color-primary-light);
+    background: var(--color-primary-light);
     color: var(--text-date-picker-active);
 }
 
@@ -2036,14 +1227,18 @@ nav a.active {
     gap: 10px;
     width: 100%;
     padding: 12px 14px;
+
     border: 1px solid var(--border-date-trigger);
     border-radius: 12px;
+
     background: var(--bg-input);
     color: var(--text-date-trigger);
+
     font-size: 14px;
     text-align: left;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .date-picker-trigger:hover {
@@ -2056,29 +1251,323 @@ nav a.active {
     color: var(--text-date-arrow);
     font-size: 18px;
 }
-/* Анимация появления страниц Lumi */
 
-.welcome-card,
-#upcomingSection,
-#tasksSection,
-#calendarSection {
-    animation: lumiPageAppear 0.3s ease;
+/* ================================
+   КАЛЕНДАРЬ
+================================ */
+
+.calendar-section {
+    display: none;
 }
 
-@keyframes lumiPageAppear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.calendar-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 25px;
 }
 
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
 
-/* Уведомления Lumi */
+.calendar-header h3 {
+    color: var(--text-heading);
+}
+
+.calendar-header button {
+    flex-shrink: 0;
+    border: none;
+    background-color: var(--bg-soft);
+    color: var(--color-primary);
+    border-radius: 10px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.calendar-days {
+    color: var(--text-heading);
+}
+
+.calendar-day {
+    position: relative;
+    min-width: 0;
+    min-height: 58px;
+
+    border: 1px solid var(--border-calendar);
+    border-radius: 14px;
+
+    background-color: var(--bg-card);
+    color: var(--text-heading);
+
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.calendar-day:hover {
+    background-color: var(--bg-main);
+    border-color: var(--border-calendar-hover);
+    transform: translateY(-2px);
+}
+
+.calendar-day.today {
+    background-color: var(--color-primary-light);
+    border: 1px solid var(--border-today);
+    color: var(--text-purple);
+    font-weight: 700;
+}
+
+.calendar-day.today::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    background-color: var(--dot-today);
+    border-radius: 50%;
+}
+
+.calendar-day.selected {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-selected);
+    color: var(--text-purple);
+    font-weight: 700;
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.calendar-day.today.selected {
+    background-color: var(--bg-selected);
+    border: 2px solid var(--border-selected);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.calendar-day.has-task::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+}
+
+.calendar-empty {
+    min-height: 58px;
+}
+
+.calendar-task-count {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: var(--color-primary-light);
+    color: var(--text-calendar-count);
+
+    font-size: 10px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.selected-day-tasks {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-selected-day);
+}
+
+.selected-day-tasks h3 {
+    color: var(--text-heading);
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.selected-day-tasks p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.calendar-task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+
+    background-color: var(--bg-calendar);
+    border: 1px solid var(--border-calendar);
+    border-radius: 12px;
+}
+
+.calendar-task-item > span:first-child {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-heading);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-task-item > span:nth-child(2) {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.calendar-task-completed {
+    background-color: var(--bg-completed);
+    color: var(--text-completed);
+}
+
+.calendar-task-pending {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover);
+}
+
+.calendar-task-item .menu-wrapper {
+    flex-shrink: 0;
+}
+
+/* ================================
+   ПУСТЫЕ СОСТОЯНИЯ
+================================ */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 35px 20px;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+}
+
+.empty-state svg {
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: var(--text-heading);
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.empty-state p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 5px 0 18px;
+}
+
+.empty-state-illustration {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.empty-state-illustration img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.empty-state-btn {
+    background-color: var(--color-primary);
+    color: var(--bg-card);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.empty-state-btn:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.calendar-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.calendar-cat {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.calendar-cat img {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.calendar-empty-state h3 {
+    color: var(--text-heading);
+    font-size: 17px;
+    margin: 5px 0 8px;
+}
+
+.calendar-empty-state p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ================================
+   УВЕДОМЛЕНИЯ
+================================ */
+
 .lumi-toast {
     position: fixed;
     bottom: 25px;
@@ -2106,11 +1595,42 @@ nav a.active {
     transform: translateY(0);
 }
 
+/* ================================
+   АНИМАЦИИ
+================================ */
 
+@keyframes lumiPageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 
-/* =========================
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.welcome-card,
+#upcomingSection,
+#tasksSection,
+#calendarSection {
+    animation: lumiPageAppear 0.3s ease;
+}
+
+/* ================================
    СТРАНИЦА ОФОРМЛЕНИЯ
-========================= */
+================================ */
 
 .design-section {
     display: none;
@@ -2145,7 +1665,7 @@ nav a.active {
     background: var(--bg-card);
     text-align: left;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     color: var(--text-main);
 }
 
@@ -2192,12 +1712,15 @@ nav a.active {
 .theme-preview-lavender {
     background: #f8f5fc;
 }
+
 .theme-preview-lavender .preview-sidebar {
     background: #e9dff5;
 }
+
 .theme-preview-lavender .preview-content div {
     background: #ffffff;
 }
+
 .theme-preview-lavender .preview-content div:first-child {
     background: #d8c6ed;
 }
@@ -2205,12 +1728,15 @@ nav a.active {
 .theme-preview-pink {
     background: #fff4f7;
 }
+
 .theme-preview-pink .preview-sidebar {
     background: #f6dce5;
 }
+
 .theme-preview-pink .preview-content div {
     background: #ffffff;
 }
+
 .theme-preview-pink .preview-content div:first-child {
     background: #edb9cc;
 }
@@ -2218,12 +1744,15 @@ nav a.active {
 .theme-preview-green {
     background: #f2f8f3;
 }
+
 .theme-preview-green .preview-sidebar {
     background: #dcecdf;
 }
+
 .theme-preview-green .preview-content div {
     background: #ffffff;
 }
+
 .theme-preview-green .preview-content div:first-child {
     background: #b5d4bb;
 }
@@ -2231,12 +1760,15 @@ nav a.active {
 .theme-preview-blue {
     background: #f1f6fc;
 }
+
 .theme-preview-blue .preview-sidebar {
     background: #dce8f7;
 }
+
 .theme-preview-blue .preview-content div {
     background: #ffffff;
 }
+
 .theme-preview-blue .preview-content div:first-child {
     background: #b4cce9;
 }
@@ -2244,12 +1776,15 @@ nav a.active {
 .theme-preview-dark {
     background: #22212b;
 }
+
 .theme-preview-dark .preview-sidebar {
     background: #353341;
 }
+
 .theme-preview-dark .preview-content div {
     background: #403d4e;
 }
+
 .theme-preview-dark .preview-content div:first-child {
     background: #8270a7;
 }
@@ -2289,196 +1824,347 @@ nav a.active {
     display: block;
 }
 
-/* =========================
-   ЦВЕТОВЫЕ ТЕМЫ
-========================= */
+/* ================================
+   ТЕМА PINK
+================================ */
 
 html[data-theme="pink"] {
     --bg-main: #fff7f9;
     --bg-card: #ffffff;
+    --bg-soft: #fcf0f4;
+    --bg-soft-hover: #f8e7ed;
+    --bg-input: #fff6f9;
+    --bg-button-muted: #f8edf1;
+    --bg-lavender: #fbf0f4;
+    --bg-calendar: #fffafb;
+    --bg-selected: #f4dce6;
+    --bg-completed: #edf5ef;
+    --bg-completed-card: #fcfafb;
+    --bg-delete: #fbecf1;
+    --bg-delete-hover: #f7dce6;
+    --bg-modal-icon: #fbeaf0;
+    --bg-date-picker: #fff1f5;
+    --bg-date-picker-hover: #f9e4ec;
+    --bg-date-picker-active: #f4dce6;
+    --bg-date-trigger-hover: #fbeaf0;
+    --bg-task-cancel: #fbf0f4;
+
+    --bg-welcome-gradient: #fff5f8;
+    --bg-welcome-gradient-end: #f8e5ed;
+
     --color-primary: #d78da8;
     --color-primary-hover: #c47795;
     --color-primary-light: #fbeaf0;
+    --color-decoration: #d99bb3;
+    --color-progress-gradient: #e8b9cb;
+
     --text-main: #493943;
     --text-heading: #634653;
+    --text-modal-heading: #5b3e4b;
     --text-muted: #a58d99;
-    --nav-text: #8c7480;
-    --nav-active: #c47795;
-    --border-color: #f1dfe6;
-    --bg-soft: #fcf0f4;
-    --bg-soft-hover: #f8e7ed;
-    --border-soft: #f0e1e7;
-    --border-focus: #dfa8bc;
     --text-secondary: #856d79;
+    --text-placeholder: #c5aeb8;
     --text-purple: #a45e7c;
     --text-purple-muted: #bd829b;
     --text-purple-dark: #a96d88;
-    --bg-calendar: #fffafb;
-    --bg-selected: #f4dce6;
-    --border-selected: #cb829e;
-    --bg-input: #fff6f9;
-    --bg-button-muted: #f8edf1;
     --text-button: #806875;
-    --bg-delete: #fbecf1;
     --text-delete: #bd829b;
-    --bg-modal-icon: #fbeaf0;
-    --bg-completed: #edf5ef;
-    --bg-completed-card: #fcfafb;
-    --bg-overlay: rgba(73, 57, 67, 0.35);
-    --welcome-glow: rgba(231, 174, 195, 0.35);
-    --bg-welcome-gradient: #fff5f8;
-    --bg-welcome-gradient-end: #f8e5ed;
+    --text-completed: #648b70;
+    --text-task-muted: #aa929c;
+    --text-completed-muted: #b9a9b0;
     --text-welcome: #906e7e;
-    --color-decoration: #d99bb3;
     --text-progress: #a16b82;
-    --color-progress-gradient: #e8b9cb;
+    --text-upcoming-date: #b17e94;
+    --text-view-all-hover: #a45e7c;
+    --text-filter-hover: #a45e7c;
+    --text-filter-option: #806875;
+    --text-filter-active: #a45e7c;
+    --text-calendar-count: #a45e7c;
+    --text-optional: #b99eaa;
+    --text-date-input: #856d79;
+    --text-date-weekday: #b69eaa;
+    --text-date-picker: #956d7f;
+    --text-date-picker-active: #a45e7c;
+    --text-date-picker-muted: #b69eaa;
+    --text-date-trigger: #80616f;
+    --text-date-arrow: #b99eaa;
+    --text-toast: #80616f;
+
+    --nav-text: #8c7480;
+    --nav-active: #c47795;
+
+    --border-color: #f1dfe6;
+    --border-soft: #f0e1e7;
+    --border-focus: #dfa8bc;
+    --border-input: #eedde4;
+    --border-calendar: #f3e5ea;
+    --border-selected: #cb829e;
+    --border-selected-day: #f1e2e8;
+    --border-empty-state: #ebd4df;
+    --border-calendar-hover: #e6bdcc;
+    --border-today: #dfa8bc;
+    --border-date-today: #dfa8bc;
+    --border-date-trigger: #eedde4;
+    --border-date-trigger-hover: #e6c6d3;
+    --border-toast: #f0dfe6;
     --border-welcome: rgba(215, 141, 168, 0.2);
+
+    --dot-today: #d78da8;
+    --welcome-glow: rgba(231, 174, 195, 0.35);
+    --bg-overlay: rgba(73, 57, 67, 0.35);
+
+    --shadow-modal: 0 10px 35px rgba(150, 90, 115, 0.2);
+    --shadow-task-menu: 0 5px 20px rgba(150, 90, 115, 0.15);
+    --shadow-welcome: 0 12px 32px rgba(120, 70, 90, 0.07);
+    --shadow-modal-form: 0 12px 40px rgba(73, 57, 67, 0.10);
+    --shadow-toast: 0 5px 20px rgba(120, 70, 90, 0.12);
+    --shadow-soft: 0 8px 25px rgba(210, 170, 180, 0.15);
 }
+
+/* ================================
+   ТЕМА GREEN
+================================ */
 
 html[data-theme="green"] {
     --bg-main: #f5f9f5;
     --bg-card: #ffffff;
+    --bg-soft: #edf5ee;
+    --bg-soft-hover: #e4efe5;
+    --bg-input: #f5faf5;
+    --bg-button-muted: #edf3ed;
+    --bg-lavender: #edf5ee;
+    --bg-calendar: #f9fcf9;
+    --bg-selected: #dcecdf;
+    --bg-completed: #e6f2e8;
+    --bg-completed-card: #fafcfa;
+    --bg-delete: #f6eeee;
+    --bg-delete-hover: #f0dddd;
+    --bg-modal-icon: #eaf3eb;
+    --bg-date-picker: #edf5ee;
+    --bg-date-picker-hover: #e2eee4;
+    --bg-date-picker-active: #dcecdf;
+    --bg-date-trigger-hover: #eaf3eb;
+    --bg-task-cancel: #edf3ed;
+
+    --bg-welcome-gradient: #f3f9f3;
+    --bg-welcome-gradient-end: #e3f0e5;
+
     --color-primary: #82a98a;
     --color-primary-hover: #6e9677;
     --color-primary-light: #eaf3eb;
+    --color-decoration: #91b398;
+    --color-progress-gradient: #b4d2b8;
+
     --text-main: #37443a;
     --text-heading: #465d4b;
+    --text-modal-heading: #405745;
     --text-muted: #8c9b8f;
-    --nav-text: #6f8173;
-    --nav-active: #6e9677;
-    --border-color: #e1ebe2;
-    --bg-soft: #edf5ee;
-    --bg-soft-hover: #e4efe5;
-    --border-soft: #e0eae1;
-    --border-focus: #a6c3ab;
     --text-secondary: #687c6c;
+    --text-placeholder: #a9b6ab;
     --text-purple: #5f8969;
     --text-purple-muted: #83a58a;
     --text-purple-dark: #6d9275;
-    --bg-calendar: #f9fcf9;
-    --bg-selected: #dcecdf;
-    --border-selected: #80a98a;
-    --bg-input: #f5faf5;
-    --bg-button-muted: #edf3ed;
     --text-button: #647969;
-    --bg-delete: #f6eeee;
     --text-delete: #b17d7d;
-    --bg-modal-icon: #eaf3eb;
-    --bg-completed: #e6f2e8;
-    --bg-completed-card: #fafcfa;
-    --bg-overlay: rgba(55, 68, 58, 0.35);
-    --welcome-glow: rgba(151, 190, 157, 0.35);
-    --bg-welcome-gradient: #f3f9f3;
-    --bg-welcome-gradient-end: #e3f0e5;
+    --text-completed: #648b70;
+    --text-task-muted: #89978c;
+    --text-completed-muted: #a5b0a7;
     --text-welcome: #6e8673;
-    --color-decoration: #91b398;
     --text-progress: #63836a;
-    --color-progress-gradient: #b4d2b8;
+    --text-upcoming-date: #77977e;
+    --text-view-all-hover: #52785b;
+    --text-filter-hover: #52785b;
+    --text-filter-option: #687c6c;
+    --text-filter-active: #52785b;
+    --text-calendar-count: #63836a;
+    --text-optional: #9eafa1;
+    --text-date-input: #687c6c;
+    --text-date-weekday: #9aab9d;
+    --text-date-picker: #687c6c;
+    --text-date-picker-active: #52785b;
+    --text-date-picker-muted: #9aab9d;
+    --text-date-trigger: #5c7661;
+    --text-date-arrow: #9aab9d;
+    --text-toast: #5c7661;
+
+    --nav-text: #6f8173;
+    --nav-active: #6e9677;
+
+    --border-color: #e1ebe2;
+    --border-soft: #e0eae1;
+    --border-focus: #a6c3ab;
+    --border-input: #dce8de;
+    --border-calendar: #e1ebe2;
+    --border-selected: #80a98a;
+    --border-selected-day: #e1ebe2;
+    --border-empty-state: #cbdccc;
+    --border-calendar-hover: #b9d1bd;
+    --border-today: #a6c3ab;
+    --border-date-today: #a6c3ab;
+    --border-date-trigger: #dce8de;
+    --border-date-trigger-hover: #c4d9c8;
+    --border-toast: #dce8de;
     --border-welcome: rgba(130, 169, 138, 0.2);
+
+    --dot-today: #82a98a;
+    --welcome-glow: rgba(151, 190, 157, 0.35);
+    --bg-overlay: rgba(55, 68, 58, 0.35);
+
+    --shadow-modal: 0 10px 35px rgba(70, 110, 80, 0.18);
+    --shadow-task-menu: 0 5px 20px rgba(70, 110, 80, 0.12);
+    --shadow-welcome: 0 12px 32px rgba(60, 90, 65, 0.07);
+    --shadow-modal-form: 0 12px 40px rgba(55, 68, 58, 0.10);
+    --shadow-toast: 0 5px 20px rgba(60, 90, 65, 0.12);
+    --shadow-soft: 0 8px 25px rgba(150, 190, 155, 0.15);
 }
+
+/* ================================
+   ТЕМА BLUE
+================================ */
 
 html[data-theme="blue"] {
     --bg-main: #f4f8fc;
     --bg-card: #ffffff;
+    --bg-soft: #edf4fa;
+    --bg-soft-hover: #e4edf7;
+    --bg-input: #f5f9fd;
+    --bg-button-muted: #edf2f8;
+    --bg-lavender: #edf4fa;
+    --bg-calendar: #f9fbfd;
+    --bg-selected: #dce8f5;
+    --bg-completed: #e8f2ed;
+    --bg-completed-card: #fafbfd;
+    --bg-delete: #f8eeee;
+    --bg-delete-hover: #f0dddd;
+    --bg-modal-icon: #eaf1f9;
+    --bg-date-picker: #edf4fa;
+    --bg-date-picker-hover: #e2edf8;
+    --bg-date-picker-active: #dce8f5;
+    --bg-date-trigger-hover: #eaf1f9;
+    --bg-task-cancel: #edf2f8;
+
+    --bg-welcome-gradient: #f2f7fc;
+    --bg-welcome-gradient-end: #e2edf8;
+
     --color-primary: #83a6ce;
     --color-primary-hover: #6d91bb;
     --color-primary-light: #eaf1f9;
+    --color-decoration: #91b3d8;
+    --color-progress-gradient: #b6cce5;
+
     --text-main: #374252;
     --text-heading: #465a73;
+    --text-modal-heading: #40536b;
     --text-muted: #8999aa;
-    --nav-text: #6f8195;
-    --nav-active: #6d91bb;
-    --border-color: #e0e9f2;
-    --bg-soft: #edf4fa;
-    --bg-soft-hover: #e4edf7;
-    --border-soft: #dfe8f1;
-    --border-focus: #a8c1dd;
     --text-secondary: #687d94;
+    --text-placeholder: #aab8c7;
     --text-purple: #5f82a9;
     --text-purple-muted: #829fbe;
     --text-purple-dark: #6c8db1;
-    --bg-calendar: #f9fbfd;
-    --bg-selected: #dce8f5;
-    --border-selected: #83a6ce;
-    --bg-input: #f5f9fd;
-    --bg-button-muted: #edf2f8;
     --text-button: #64778c;
-    --bg-delete: #f8eeee;
     --text-delete: #b17d7d;
-    --bg-modal-icon: #eaf1f9;
-    --bg-completed: #e8f2ed;
-    --bg-completed-card: #fafbfd;
-    --bg-overlay: rgba(55, 66, 82, 0.35);
-    --welcome-glow: rgba(153, 184, 218, 0.35);
-    --bg-welcome-gradient: #f2f7fc;
-    --bg-welcome-gradient-end: #e2edf8;
+    --text-completed: #648b70;
+    --text-task-muted: #8996a5;
+    --text-completed-muted: #a5afba;
     --text-welcome: #6e8198;
-    --color-decoration: #91b3d8;
     --text-progress: #6483a5;
-    --color-progress-gradient: #b6cce5;
+    --text-upcoming-date: #7794b4;
+    --text-view-all-hover: #52769d;
+    --text-filter-hover: #52769d;
+    --text-filter-option: #64778c;
+    --text-filter-active: #52769d;
+    --text-calendar-count: #6483a5;
+    --text-optional: #9eacbb;
+    --text-date-input: #64778c;
+    --text-date-weekday: #9aaabe;
+    --text-date-picker: #64778c;
+    --text-date-picker-active: #52769d;
+    --text-date-picker-muted: #9aaabe;
+    --text-date-trigger: #5c7189;
+    --text-date-arrow: #9aaabe;
+    --text-toast: #5c7189;
+
+    --nav-text: #6f8195;
+    --nav-active: #6d91bb;
+
+    --border-color: #e0e9f2;
+    --border-soft: #dfe8f1;
+    --border-focus: #a8c1dd;
+    --border-input: #dce6f0;
+    --border-calendar: #e0e9f2;
+    --border-selected: #83a6ce;
+    --border-selected-day: #e0e9f2;
+    --border-empty-state: #cad9e9;
+    --border-calendar-hover: #b9cde2;
+    --border-today: #a8c1dd;
+    --border-date-today: #a8c1dd;
+    --border-date-trigger: #dce6f0;
+    --border-date-trigger-hover: #c4d7e9;
+    --border-toast: #dce6f0;
     --border-welcome: rgba(131, 166, 206, 0.2);
+
+    --dot-today: #83a6ce;
+    --welcome-glow: rgba(153, 184, 218, 0.35);
+    --bg-overlay: rgba(55, 66, 82, 0.35);
+
+    --shadow-modal: 0 10px 35px rgba(70, 100, 140, 0.18);
+    --shadow-task-menu: 0 5px 20px rgba(70, 100, 140, 0.12);
+    --shadow-welcome: 0 12px 32px rgba(60, 85, 115, 0.07);
+    --shadow-modal-form: 0 12px 40px rgba(55, 66, 82, 0.10);
+    --shadow-toast: 0 5px 20px rgba(60, 85, 115, 0.12);
+    --shadow-soft: 0 8px 25px rgba(150, 180, 210, 0.15);
 }
+
+/* ================================
+   ТЕМА DARK
+================================ */
 
 html[data-theme="dark"] {
     --bg-main: #22212b;
     --bg-card: #2d2b38;
-    --color-primary: #a58bcf;
-    --color-primary-hover: #b69edb;
-    --color-primary-light: #393348;
-    --text-main: #e6e1ed;
-    --text-heading: #eee7f7;
-    --text-muted: #a59bb4;
-    --nav-text: #b3a9c1;
-    --nav-active: #c1a9e7;
-    --border-color: #403b4d;
     --bg-soft: #302d3b;
     --bg-soft-hover: #3a3547;
-    --border-soft: #403b4d;
-    --border-focus: #9179b8;
-    --text-secondary: #c0b6ce;
-    --text-placeholder: #8d849c;
     --bg-input: #302d3b;
     --bg-button-muted: #393545;
     --bg-lavender: #383244;
-    --text-purple: #c3a9e8;
-    --text-purple-muted: #b09acb;
-    --text-purple-dark: #c1a9e2;
     --bg-calendar: #292733;
     --bg-selected: #514365;
     --bg-completed: #34443a;
-    --border-calendar: #403b4d;
-    --border-selected: #a58bcf;
-    --text-completed: #9bc2a4;
-    --text-task-muted: #a59eae;
-    --border-input: #494356;
-    --text-button: #c2b8d0;
+    --bg-completed-card: #302e39;
     --bg-delete: #49343f;
-    --text-delete: #d59aab;
     --bg-delete-hover: #593c4c;
     --bg-modal-icon: #393348;
-    --text-modal-heading: #eee7f7;
-    --bg-completed-card: #302e39;
-    --text-completed-muted: #91899e;
-    --bg-overlay: rgba(0, 0, 0, 0.65);
-    --welcome-glow: rgba(145, 116, 190, 0.2);
-    --border-calendar-hover: #786394;
-    --border-today: #927bb6;
-    --dot-today: #b59bdc;
-    --border-date-today: #927bb6;
     --bg-date-picker: #302d3b;
     --bg-date-picker-hover: #40394e;
     --bg-date-picker-active: #514365;
-    --text-date-picker: #c2b8d0;
-    --text-date-picker-active: #d4c0f0;
-    --text-date-picker-muted: #91899e;
-    --border-selected-day: #403b4d;
-    --border-empty-state: #514365;
+    --bg-date-trigger-hover: #40394e;
+    --bg-task-cancel: #393545;
+
     --bg-welcome-gradient: #302d3b;
     --bg-welcome-gradient-end: #3a3348;
-    --text-welcome: #c0b3d2;
+
+    --color-primary: #a58bcf;
+    --color-primary-hover: #b69edb;
+    --color-primary-light: #393348;
     --color-decoration: #b39bd8;
-    --text-progress: #c1a9e2;
     --color-progress-gradient: #8e77b4;
+
+    --text-main: #e6e1ed;
+    --text-heading: #eee7f7;
+    --text-modal-heading: #eee7f7;
+    --text-muted: #a59bb4;
+    --text-secondary: #c0b6ce;
+    --text-placeholder: #8d849c;
+    --text-purple: #c3a9e8;
+    --text-purple-muted: #b09acb;
+    --text-purple-dark: #c1a9e2;
+    --text-button: #c2b8d0;
+    --text-delete: #d59aab;
+    --text-completed: #9bc2a4;
+    --text-task-muted: #a59eae;
+    --text-completed-muted: #91899e;
+    --text-welcome: #c0b3d2;
+    --text-progress: #c1a9e2;
     --text-upcoming-date: #b09acb;
     --text-view-all-hover: #d0b9ef;
     --text-filter-hover: #d0b9ef;
@@ -2488,19 +2174,636 @@ html[data-theme="dark"] {
     --text-optional: #a59bb4;
     --text-date-input: #c2b8d0;
     --text-date-weekday: #a59bb4;
-    --bg-date-trigger-hover: #40394e;
-    --border-date-trigger: #494356;
-    --border-date-trigger-hover: #655777;
+    --text-date-picker: #c2b8d0;
+    --text-date-picker-active: #d4c0f0;
+    --text-date-picker-muted: #91899e;
     --text-date-trigger: #d0c5df;
     --text-date-arrow: #a59bb4;
     --text-toast: #d0c5df;
+
+    --nav-text: #b3a9c1;
+    --nav-active: #c1a9e7;
+
+    --border-color: #403b4d;
+    --border-soft: #403b4d;
+    --border-focus: #9179b8;
+    --border-input: #494356;
+    --border-calendar: #403b4d;
+    --border-selected: #a58bcf;
+    --border-selected-day: #403b4d;
+    --border-empty-state: #514365;
+    --border-calendar-hover: #786394;
+    --border-today: #927bb6;
+    --border-date-today: #927bb6;
+    --border-date-trigger: #494356;
+    --border-date-trigger-hover: #655777;
     --border-toast: #494356;
-    --bg-task-cancel: #393545;
     --border-welcome: rgba(165, 139, 207, 0.2);
+
+    --dot-today: #b59bdc;
+    --welcome-glow: rgba(145, 116, 190, 0.2);
+    --bg-overlay: rgba(0, 0, 0, 0.65);
+
     --shadow-modal: 0 10px 35px rgba(0, 0, 0, 0.4);
     --shadow-task-menu: 0 5px 20px rgba(0, 0, 0, 0.35);
     --shadow-welcome: 0 12px 32px rgba(0, 0, 0, 0.2);
     --shadow-modal-form: 0 12px 40px rgba(0, 0, 0, 0.35);
     --shadow-toast: 0 5px 20px rgba(0, 0, 0, 0.3);
     --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+================================ */
+
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+
+    /* Нижняя навигация */
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        min-height: calc(70px + env(safe-area-inset-bottom));
+
+        padding: 0 0 env(safe-area-inset-bottom);
+
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+        background-color: var(--bg-card);
+        z-index: 1000;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    nav {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        min-height: 70px;
+        height: 100%;
+        overflow-x: visible;
+        gap: 0;
+    }
+
+    nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+
+        font-size: 11px;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 12px;
+        white-space: nowrap;
+    }
+
+    nav a.active {
+        background-color: var(--color-primary-light);
+        color: var(--nav-active);
+        transform: translateY(-2px);
+    }
+
+    .main-content {
+        padding: 20px 20px calc(90px + env(safe-area-inset-bottom));
+        width: 100%;
+    }
+
+    /* Заголовки */
+    .section-header {
+        gap: 12px;
+    }
+
+    /* Модальные окна */
+    .modal {
+        width: calc(100% - 32px);
+        max-width: 350px;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        margin: 0;
+    }
+
+    #taskForm .task-form-modal,
+    #editModal .task-form-modal {
+        padding: 25px 20px;
+    }
+
+    /* Задачи */
+    .task-item {
+        gap: 10px;
+    }
+
+    .task-content {
+        min-width: 0;
+    }
+
+    .task-header {
+        min-width: 0;
+    }
+
+    .task-header > span:first-child {
+        overflow-wrap: anywhere;
+    }
+
+    .task-item p {
+        overflow-wrap: anywhere;
+        margin-left: 0;
+    }
+
+    .task-form {
+        padding: 18px;
+    }
+
+    .form-buttons {
+        flex-wrap: wrap;
+    }
+
+    .form-buttons button {
+        flex: 1;
+    }
+
+    /* Календарь */
+    .calendar-card {
+        padding: 16px 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 5px;
+    }
+
+    .calendar-weekdays {
+        font-size: 12px;
+    }
+
+    .calendar-day {
+        min-height: 42px;
+        border-radius: 10px;
+        padding: 2px;
+    }
+
+    .calendar-empty {
+        min-height: 42px;
+    }
+
+    .calendar-task-item {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    /* Приветственная карточка */
+    .welcome-card {
+        min-height: 160px;
+        padding: 24px;
+        border-radius: 22px;
+    }
+
+    .welcome-card::before {
+        right: -100px;
+    }
+
+    .welcome-card::after {
+        right: 18px;
+        bottom: 12px;
+        font-size: 30px;
+    }
+
+    /* Две карточки на главной */
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .dashboard-grid .progress-card,
+    .upcoming-panel {
+        min-width: 0;
+        padding: 16px 12px;
+        border-radius: 18px;
+    }
+
+    .progress-header,
+    .upcoming-panel .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .progress-header h3,
+    .upcoming-panel .section-header h2 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .upcoming-task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 11px 0;
+    }
+
+    .upcoming-task-title {
+        font-size: 13px;
+    }
+
+    .upcoming-task-date {
+        font-size: 11px;
+    }
+
+    /* Мои задачи */
+    #tasksSection .section-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    #tasksSection .section-header > div {
+        min-width: 0;
+    }
+
+    #tasksSection .section-header h2 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 0 0 5px;
+    }
+
+    #tasksSection .section-header p {
+        font-size: 13px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    #tasksSection .add-task-btn {
+        flex-shrink: 0;
+        padding: 11px 13px;
+        font-size: 13px;
+        border-radius: 11px;
+    }
+
+    #tasksSection .tasks-card {
+        padding: 10px 16px;
+        border-radius: 18px;
+    }
+
+    #tasksSection .task-item {
+        gap: 10px;
+        padding: 16px 0;
+        align-items: flex-start;
+    }
+
+    #tasksSection .task-item input {
+        flex-shrink: 0;
+        margin-top: 7px;
+        width: 18px;
+        height: 18px;
+    }
+
+    #tasksSection .task-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #tasksSection .task-header {
+        gap: 7px;
+        min-width: 0;
+    }
+
+    #tasksSection .task-header > span:first-child {
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    #tasksSection .task-item p {
+        margin: 7px 0 0;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    #tasksSection .menu-wrapper {
+        flex-shrink: 0;
+    }
+
+    #tasksSection .menu-btn,
+    #tasksSection .task-arrow {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-radius: 11px;
+    }
+
+    #tasksSection .task-menu {
+        width: 155px;
+        right: 0;
+        top: 40px;
+    }
+
+    #tasksSection .task-menu button {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    #tasksSection .task-filter-row {
+        margin: 2px 0 10px;
+    }
+
+    #tasksSection .task-filter-toggle {
+        min-height: 36px;
+        font-size: 13px;
+    }
+
+    .lumi-toast {
+        right: 16px;
+        bottom: calc(85px + env(safe-area-inset-bottom));
+        left: 16px;
+        text-align: center;
+    }
+}
+
+/* ================================
+   УЗКИЕ ЭКРАНЫ
+================================ */
+
+@media (max-width: 480px) {
+    .view-all-btn {
+        font-size: 12px;
+    }
+
+    #taskForm .task-form-modal,
+    #editModal .task-form-modal {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .task-form-heading h3 {
+        font-size: 19px;
+    }
+
+    #taskForm .form-buttons button {
+        padding: 12px 13px;
+    }
+
+    #editModal .form-buttons button {
+        padding: 12px 13px;
+    }
+
+    .themes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================================
+   ЭКРАНЫ ДО 380 PX
+================================ */
+
+@media (max-width: 380px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 9px;
+    }
+
+    .dashboard-grid .progress-card,
+    .upcoming-panel {
+        min-width: 0;
+        padding: 12px 10px;
+        border-radius: 16px;
+    }
+
+    .welcome-card {
+        padding: 20px;
+    }
+
+    .progress-header h3,
+    .upcoming-panel .section-header h2 {
+        font-size: 13px;
+    }
+
+    .upcoming-task-title {
+        font-size: 12px;
+    }
+
+    .upcoming-task-date {
+        font-size: 10px;
+    }
+
+    #tasksSection .section-header h2 {
+        font-size: 20px;
+    }
+
+    #tasksSection .section-header p {
+        font-size: 12px;
+    }
+
+    #tasksSection .add-task-btn {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    #tasksSection .tasks-card {
+        padding: 8px 12px;
+    }
+
+    #tasksSection .task-item {
+        gap: 8px;
+    }
+
+    #datePickerModal .date-picker-modal {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .date-picker-actions {
+        gap: 10px;
+    }
+
+    #dateClearButton,
+    #dateTodayButton {
+        padding: 10px 12px;
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 36px;
+        font-size: 11px;
+    }
+
+    .calendar-empty {
+        min-height: 36px;
+    }
+}
+
+/* ================================
+   ФОКУС КЛАВИАТУРЫ
+================================ */
+
+:where(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [tabindex]
+):focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+/* ================================
+   УМЕНЬШЕНИЕ АНИМАЦИЙ
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ — КАЛЕНДАРЬ
+================================ */
+
+@media (max-width: 768px) {
+
+    /* Карточка календаря */
+    .calendar-card {
+        width: 100%;
+        min-width: 0;
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    /* Заголовок и переключение месяца */
+    .calendar-header {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .calendar-header h3 {
+        font-size: 17px;
+        text-align: center;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .calendar-header button {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        flex-shrink: 0;
+    }
+
+    /* Названия дней недели */
+    .calendar-weekdays {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 8px;
+    }
+
+    .calendar-weekdays div {
+        font-size: 11px;
+        text-align: center;
+        min-width: 0;
+    }
+
+    /* Сетка календаря */
+    .calendar-days {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    /* Ячейки с числами */
+    .calendar-day,
+    .calendar-empty {
+        min-width: 0;
+        min-height: 48px;
+        padding: 5px 2px;
+        border-radius: 10px;
+    }
+
+    .calendar-day {
+        font-size: 13px;
+    }
+
+    /* Задачи выбранного дня */
+    .selected-day-tasks {
+        margin-top: 20px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    #selectedDateTitle {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    #selectedDateTasks {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* Узкие экраны */
+@media (max-width: 380px) {
+
+    .calendar-card {
+        padding: 14px 10px;
+    }
+
+    .calendar-header {
+        gap: 6px;
+    }
+
+    .calendar-header h3 {
+        font-size: 15px;
+    }
+
+    .calendar-header button {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 3px;
+    }
+
+    .calendar-weekdays div {
+        font-size: 10px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 42px;
+        border-radius: 8px;
+    }
+
+    .calendar-day {
+        font-size: 12px;
+    }
+
+    #selectedDateTitle {
+        font-size: 15px;
+    }
 }
