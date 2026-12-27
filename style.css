@@ -3529,3 +3529,680 @@ html[data-theme="dark"] {
         animation: none !important;
     }
 }
+
+/* ================================
+   ЕСТЕСТВЕННЫЕ ДВИЖЕНИЯ LUMI
+================================ */
+
+/* Спокойное дыхание */
+
+.lumi-bunny .bunny-head {
+    transform-origin: 110px 175px;
+    animation: softBreathing 4.5s ease-in-out infinite;
+}
+
+@keyframes softBreathing {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-1.8px);
+    }
+}
+
+/* Нежное движение левого ушка */
+
+.lumi-bunny .bunny-ear-left {
+    transform-origin: 85px 99px;
+    animation: softLeftEar 8s ease-in-out infinite;
+    transition: rotate 0.5s ease;
+}
+
+@keyframes softLeftEar {
+    0%, 65%, 85%, 100% {
+        transform: rotate(0deg);
+    }
+
+    70% {
+        transform: rotate(-5deg);
+    }
+
+    77% {
+        transform: rotate(2deg);
+    }
+}
+
+/* Нежное движение правого ушка */
+
+.lumi-bunny .bunny-ear-right {
+    transform-origin: 135px 99px;
+    animation: softRightEar 10s ease-in-out infinite;
+    transition: rotate 0.5s ease;
+}
+
+@keyframes softRightEar {
+    0%, 30%, 48%, 100% {
+        transform: rotate(0deg);
+    }
+
+    36% {
+        transform: rotate(6deg);
+    }
+
+    42% {
+        transform: rotate(-2deg);
+    }
+}
+
+/* Плавное закрытие глаз */
+
+.bunny-happy-eyes {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.bunny-eyes {
+    transition: opacity 0.2s ease;
+}
+
+/* Довольный зайчик */
+
+.lumi-bunny.happy .bunny-eyes,
+.lumi-bunny.shy .bunny-eyes {
+    animation: bunnyBlink 5s infinite;
+    opacity: 0;
+}
+
+.lumi-bunny.happy .bunny-happy-eyes,
+.lumi-bunny.shy .bunny-happy-eyes {
+    opacity: 1;
+}
+
+/* Лёгкий румянец */
+
+.lumi-bunny ellipse[fill="#ffcad9"] {
+    transition: fill 0.5s ease;
+}
+
+.lumi-bunny.shy ellipse[fill="#ffcad9"] {
+    animation: none;
+    fill: #ffafc6;
+}
+
+/* Убираем резкие наклоны */
+
+.lumi-bunny.shy .bunny-head,
+.lumi-bunny.curious .bunny-head {
+    animation: softBreathing 4.5s ease-in-out infinite;
+}
+
+.lumi-bunny.curious .bunny-head {
+    rotate: 3deg;
+}
+
+.bunny-head {
+    transition: rotate 0.6s ease;
+}
+
+/* Более спокойная реакция ушек */
+
+.lumi-bunny.wiggle .bunny-ear-left {
+    animation: softLeftEar 8s ease-in-out infinite;
+    rotate: -7deg;
+}
+
+.lumi-bunny.wiggle .bunny-ear-right {
+    animation: softRightEar 10s ease-in-out infinite;
+    rotate: 5deg;
+}
+
+/* Реакция на наведение */
+
+@media (hover: hover) {
+
+    .bunny-head:hover .bunny-ear-left {
+        rotate: -4deg;
+    }
+
+    .bunny-head:hover .bunny-ear-right {
+        rotate: 4deg;
+    }
+}
+
+/* Радость */
+
+.lumi-bunny.happy .bunny-head {
+    animation: bunnyJoy 1.4s ease-in-out;
+}
+
+@keyframes bunnyJoy {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-7px);
+    }
+
+    55% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Подёргивание ушками */
+
+.lumi-bunny.wiggle .bunny-ear-left {
+    rotate: 0deg;
+    animation: cuteEarLeft 1.4s ease-in-out;
+}
+
+.lumi-bunny.wiggle .bunny-ear-right {
+    rotate: 0deg;
+    animation: cuteEarRight 1.4s ease-in-out;
+}
+
+@keyframes cuteEarLeft {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-14deg);
+    }
+
+    45% {
+        transform: rotate(4deg);
+    }
+
+    65% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes cuteEarRight {
+    0%, 20%, 100% {
+        transform: rotate(0deg);
+    }
+
+    40% {
+        transform: rotate(14deg);
+    }
+
+    60% {
+        transform: rotate(-4deg);
+    }
+
+    80% {
+        transform: rotate(8deg);
+    }
+}
+
+/* Смущение */
+
+.lumi-bunny.shy .bunny-head {
+    rotate: -5deg;
+}
+
+.lumi-bunny.shy ellipse[fill="#ffcad9"] {
+    fill: #ff9fba;
+}
+
+/* Любопытство */
+
+.lumi-bunny.curious .bunny-head {
+    rotate: 6deg;
+}
+
+.lumi-bunny.curious .bunny-ear-left {
+    rotate: -10deg;
+}
+
+/* ================================
+   ТРЕКЕР ПРИВЫЧЕК LUMI
+================================ */
+
+#habits {
+    color: var(--text-main);
+}
+
+#habits h2 {
+    color: var(--text-heading);
+    font-size: 30px;
+    margin: 0;
+}
+
+#hStats {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 12px 0 24px;
+}
+
+/* Круговой прогресс */
+
+#hRing {
+    width: 82px;
+    height: 82px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: var(--text-purple);
+    font-size: 18px;
+
+    background:
+        radial-gradient(
+            var(--bg-card) 56%,
+            transparent 58%
+        ),
+        conic-gradient(
+            var(--color-primary) var(--part),
+            var(--bg-soft) 0
+        );
+}
+
+/* Карточки */
+
+#habits article,
+#habits details {
+    background: var(--bg-card);
+
+    padding: 22px;
+    border-radius: 22px;
+    margin-top: 16px;
+
+    border-left: 5px solid
+        var(--ink, var(--color-primary));
+
+    box-shadow: 0 5px 20px rgba(90, 65, 120, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#habits article:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 24px rgba(90, 65, 120, 0.09);
+}
+
+/* Добавление привычки */
+
+#habits summary {
+    cursor: pointer;
+    color: var(--text-purple);
+    font-weight: 600;
+    list-style: none;
+}
+
+#habits summary::-webkit-details-marker {
+    display: none;
+}
+
+#habits form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Поля ввода */
+
+#habits button,
+#habits select,
+#habits input {
+    border: none;
+
+    background: var(--bg-soft);
+    color: inherit;
+
+    border-radius: 14px;
+    padding: 12px 8px;
+
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+#habits input[name="title"] {
+    flex: 1;
+    min-width: 135px;
+    padding: 14px;
+    font-size: 15px;
+    cursor: text;
+}
+
+#habits input[name="title"]:focus {
+    outline: 2px solid var(--color-primary);
+}
+
+#habits input[type="color"] {
+    width: 48px;
+    height: 48px;
+    padding: 5px;
+}
+
+#habits select {
+    font-size: 20px;
+}
+
+#habits input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 8px;
+    accent-color: var(--color-primary);
+}
+
+/* Дни недели */
+
+#habits .week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    width: 100%;
+    gap: 8px;
+
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+#habits .week label {
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+#habits .week button {
+    min-width: 0;
+    line-height: 1.8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#habits .week button:not(:disabled):hover {
+    transform: translateY(-3px);
+}
+
+#habits strong {
+    overflow-wrap: anywhere;
+    flex: 1;
+    font-size: 17px;
+    color: var(--text-heading);
+}
+
+/* Недоступные дни */
+
+#habits button:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+
+/* Сегодняшний день */
+
+#habits .current {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+/* Выполненная привычка */
+
+#habits [aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+    font-weight: 700;
+}
+
+/* Кнопка добавления */
+
+#habits form button {
+    background: var(--color-primary);
+    color: white;
+
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 16px;
+}
+
+#habits form button:hover {
+    background: var(--color-primary-hover);
+}
+
+/* Кнопка удаления */
+
+#habits article .line button {
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+#habits article .line button:hover {
+    background: #ffe4eb;
+    color: #b94a68;
+}
+
+/* Пустой список */
+
+.habit-empty {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.habit-empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.habit-empty h3 {
+    color: var(--text-heading);
+    margin-bottom: 10px;
+}
+
+.habit-empty p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Адаптация под телефоны */
+
+@media (max-width: 600px) {
+
+    .sidebar nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .sidebar nav a {
+        padding: 10px 5px;
+        flex: 1 0 auto;
+    }
+
+    #habits h2 {
+        font-size: 23px;
+    }
+
+    #hRing {
+        width: 65px;
+        height: 65px;
+        font-size: 15px;
+    }
+
+    #habits article,
+    #habits details {
+        padding: 15px;
+        border-radius: 18px;
+    }
+
+    #habits .week {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    #habits .week button {
+        font-size: 12px;
+        padding: 9px 2px;
+        border-radius: 12px;
+    }
+
+    #habits form button {
+        width: 100%;
+    }
+
+    #habits input[name="title"] {
+        font-size: 16px;
+    }
+}
+
+/* ================================
+   КАЛЕНДАРЬ ПРИВЫЧЕК LUMI
+================================ */
+
+#journal {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 340px;
+
+    gap: 22px;
+    align-items: start;
+}
+
+#habits #hBoard details {
+    margin: 0;
+}
+
+/* Карточка календаря */
+
+#hMonth {
+    padding: 20px;
+    border-radius: 22px;
+
+    background: var(--bg-card);
+
+    box-shadow:
+        0 6px 24px rgba(72, 49, 105, 0.05);
+}
+
+#hMonth b::first-letter {
+    text-transform: uppercase;
+}
+
+/* Кнопки переключения */
+
+#habits #hMonth button {
+    padding: 0 8px;
+    min-height: 36px;
+}
+
+#habits #hMonth .line:first-child button {
+    width: 36px;
+    font-size: 23px;
+}
+
+/* Сетка календаря */
+
+#hGrid {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 6px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+#hGrid span,
+#hTotal {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Ячейки дней */
+
+#habits #hGrid button {
+    padding: 0;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Частично выполненный день */
+
+#habits #hGrid .some {
+    background: var(--bg-selected);
+}
+
+/* Полностью выполненный день */
+
+#habits #hGrid .full {
+    background: color-mix(
+        in srgb,
+        var(--color-primary),
+        black 26%
+    );
+
+    color: white;
+}
+
+/* Выбранная дата */
+
+#hGrid .picked {
+    outline: 2px solid var(--text-purple);
+    outline-offset: 1px;
+}
+
+/* Статистика месяца */
+
+#hTotal {
+    padding: 16px 0;
+
+    border-bottom:
+        1px solid var(--border-color);
+
+    margin-bottom: 14px;
+}
+
+/* Список привычек выбранной даты */
+
+#hChecks {
+    font-size: 14px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+#hChecks label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+#habits #hChecks input {
+    margin: 0;
+    flex: none;
+}
+
+/* Адаптация под телефоны и планшеты */
+
+@media (max-width: 1110px) {
+
+    #journal {
+        grid-template-columns: 100%;
+    }
+
+    #hMonth {
+        padding: 14px;
+    }
+
+}

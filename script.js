@@ -460,8 +460,20 @@ if (savedCalendarMonth !== null && savedCalendarYear !== null) {
 
 // Навигация
 function showPage(page) {
-    const allowed = ["home", "tasks", "calendar", "design"];
+        const allowed = [
+        "home",
+        "tasks",
+        "calendar",
+        "habits",
+        "design"
+    ];
     currentPage = allowed.includes(page) ? page : "home";
+    tracker.hidden = currentPage !== "habits";
+
+    habitLink.classList.toggle(
+        "active",
+        !tracker.hidden
+    );
     localStorage.setItem("lastPage", currentPage);
 
     welcomeCard.style.display = "none";
@@ -1531,9 +1543,13 @@ goToday.onclick = () => {
 
     renderCalendar();
 
-    calendarDays.querySelector(
+    const btnToday = calendarDays.querySelector(
         "button.today"
-    )?.click();
+    );
+
+    if (btnToday instanceof HTMLButtonElement) {
+        btnToday.click();
+    }
 };
 
 loadTasks();
@@ -1550,7 +1566,683 @@ if (savedTheme) {
 } else {
     applyTheme("lavender", false);
 }
+// ================================
+// ТРЕКЕР ПРИВЫЧЕК LUMI
+// ================================
 
+// Новый пункт меню
+
+const habitLink = document.createElement("a");
+
+habitLink.href = "#";
+habitLink.textContent = "Привычки";
+
+designLink.before(habitLink);
+
+habitLink.onclick = (event) => {
+    event.preventDefault();
+
+    showPage("habits");
+    drawHabits();
+};
+
+// Создание раздела
+
+const tracker = document.createElement("section");
+
+tracker.id = "habits";
+
+designSection.before(tracker);
+
+tracker.innerHTML = `
+    <div class="line">
+
+        <h2>Мои привычки</h2>
+
+        <b id="hRing"></b>
+
+    </div>
+
+    <p id="hStats" aria-live="polite"></p>
+
+    <details open>
+
+        <summary>＋ Новая привычка</summary>
+
+        <form>
+
+            <input
+                name="title"
+                placeholder="Например, читать 10 минут"
+                required
+                maxlength="60"
+            >
+
+            <select name="icon" aria-label="Значок">
+
+                <option>🌱</option>
+                <option>📚</option>
+                <option>🎨</option>
+                <option>🎵</option>
+                <option>🌙</option>
+                <option>💧</option>
+                <option>🌷</option>
+                <option>🧘</option>
+                <option>🐰</option>
+                <option>✨</option>
+                <option>📝</option>
+                <option>🌸</option>
+
+            </select>
+
+            <input
+                name="color"
+                type="color"
+                value="#9372c8"
+                aria-label="Цвет привычки"
+            >
+
+            <div class="week"></div>
+
+            <button type="submit">
+                Добавить привычку
+            </button>
+
+        </form>
+
+    </details>
+
+    <div id="hList"></div>
+`;
+
+// Дни недели
+
+const hf = tracker.querySelector("form");
+
+const week = [
+    "Пн", "Вт", "Ср", "Чт",
+    "Пт", "Сб", "Вс"
+];
+
+hf.querySelector(".week").innerHTML = week.map(
+    (day, index) => `
+        <label>
+            ${day}
+            <br>
+            <input
+                type="checkbox"
+                name="days"
+                value="${index}"
+                checked
+            >
+        </label>
+    `
+).join("");
+
+// Хранилище привычек
+
+const hKey = "lumi-habits-v1";
+
+let habits = JSON.parse(
+    localStorage.getItem(hKey) || "[]"
+);
+
+const hDate = () => dateToInputValue(new Date());
+
+// Сохранение
+
+function storeHabits() {
+
+    localStorage.setItem(
+        hKey,
+        JSON.stringify(habits)
+    );
+
+    drawHabits();
+}
+
+// Добавление привычки
+
+hf.onsubmit = (event) => {
+
+    event.preventDefault();
+
+    const data = new FormData(hf);
+
+    const title = String(
+        data.get("title")
+    ).trim();
+
+    const days = data.getAll("days").map(Number);
+
+    if (!title || !days.length) {
+
+        showToast(
+            "Введи название и выбери дни"
+        );
+
+        return;
+    }
+
+    habits.push({
+        title: title,
+        days: days,
+        icon: data.get("icon"),
+        color: data.get("color"),
+        start: hDate(),
+        done: []
+    });
+
+    hf.reset();
+
+    tracker.querySelector("details").open = false;
+
+    storeHabits();
+
+    showToast("Новая привычка добавлена!");
+};
+
+// Отображение привычек
+
+// ================================
+// КАЛЕНДАРЬ ПРИВЫЧЕК LUMI
+// ================================
+
+const journal = document.createElement("div");
+
+journal.id = "journal";
+
+journal.innerHTML = `
+
+    <div id="hBoard"></div>
+
+    <div id="hMonth">
+
+        <div class="line">
+
+            <button aria-label="Предыдущий месяц">
+                ‹
+            </button>
+
+            <b></b>
+
+            <button aria-label="Следующий месяц">
+                ›
+            </button>
+
+        </div>
+
+        <div id="hGrid"></div>
+
+        <p id="hTotal"></p>
+
+        <div class="line">
+
+            <b id="hDateLabel"></b>
+
+            <button>Сегодня</button>
+
+        </div>
+
+        <div id="hChecks"></div>
+
+    </div>
+`;
+
+// Размещаем календарь рядом с привычками
+
+const newHabit = tracker.querySelector("details");
+
+newHabit.before(journal);
+
+journal.querySelector("#hBoard").append(
+    newHabit,
+    document.getElementById("hList")
+);
+
+newHabit.open = !habits.length;
+
+// Выбранная дата
+
+let picked = new Date();
+
+const grid = document.getElementById("hGrid");
+
+const checks = document.getElementById("hChecks");
+
+const [back, forward, jump] =
+    document.getElementById("hMonth")
+    .querySelectorAll("button");
+
+// Выбор даты
+
+function pickDate(date) {
+    picked = date;
+    drawMonth();
+}
+
+// Предыдущий месяц
+
+back.onclick = () => {
+    pickDate(
+        new Date(
+            picked.getFullYear(),
+            picked.getMonth() - 1,
+            1
+        )
+    );
+};
+
+// Следующий месяц
+
+forward.onclick = () => {
+    pickDate(
+        new Date(
+            picked.getFullYear(),
+            picked.getMonth() + 1,
+            1
+        )
+    );
+};
+
+// Возвращение к сегодняшнему дню
+
+jump.onclick = () => {
+    pickDate(new Date());
+};
+
+// Отрисовка календаря
+
+function drawMonth() {
+
+    const today = hDate();
+
+    const key = dateToInputValue(picked);
+
+    const y = picked.getFullYear();
+
+    const m = picked.getMonth();
+
+    const first = new Date(y, m, 1);
+
+    const offset = (first.getDay() + 6) % 7;
+
+    const length = new Date(
+        y, m + 1, 0
+    ).getDate();
+
+    // Находим первую созданную привычку
+
+    const earliest = habits.reduce(
+        (a, h) => h.start < a ? h.start : a,
+        today
+    );
+
+    back.disabled =
+        key.slice(0, 7) <= earliest.slice(0, 7);
+
+    forward.disabled =
+        key.slice(0, 7) >= today.slice(0, 7);
+
+    // Название месяца
+
+    journal.querySelector("#hMonth b").textContent =
+        picked.toLocaleDateString("ru", {
+            month: "long",
+            year: "numeric"
+        });
+
+    // Дни недели
+
+    grid.innerHTML = week.map(
+        d => "<span>" + d + "</span>"
+    ).join("");
+
+    checks.replaceChildren();
+
+    // Выбранный день
+
+    document.getElementById(
+        "hDateLabel"
+    ).textContent = picked.toLocaleDateString(
+        "ru",
+        {
+            day: "numeric",
+            month: "long"
+        }
+    );
+
+    let total = 0;
+    let filled = 0;
+
+    // Создаём дни месяца
+
+    for (let i = 1; i <= length; i++) {
+
+        const date = new Date(y, m, i);
+
+        const k = dateToInputValue(date);
+
+        const plan = habits.filter(
+            h =>
+                h.start <= k &&
+                h.days.includes(
+                    (date.getDay() + 6) % 7
+                )
+        );
+
+        const count = plan.filter(
+            h => h.done.includes(k)
+        ).length;
+
+        // Считаем прогресс
+
+        if (k <= today) {
+            total += plan.length;
+            filled += count;
+        }
+
+        const cell = document.createElement("button");
+
+        cell.textContent = String(i);
+
+        if (i === 1) {
+            cell.style.gridColumnStart =
+                String(offset + 1);
+        }
+
+        cell.disabled = k > today;
+
+        cell.title = plan.length
+            ? count + " из " + plan.length
+            : "Нет привычек";
+
+        cell.setAttribute(
+            "aria-label",
+            date.toLocaleDateString("ru") +
+            " · " + cell.title
+        );
+
+        // Выделение выбранного дня
+
+        cell.classList.toggle(
+            "picked",
+            k === key
+        );
+
+        // Цвет заполнения
+
+        if (count) {
+            cell.classList.add(
+                count === plan.length
+                    ? "full"
+                    : "some"
+            );
+        }
+
+        cell.onclick = () => pickDate(date);
+
+        grid.append(cell);
+
+        if (k !== key) continue;
+
+        // Если на день ничего не запланировано
+
+        if (!plan.length) {
+            checks.textContent =
+                "На этот день ничего не запланировано";
+        }
+
+        // Привычки выбранного дня
+
+        for (const h of plan) {
+
+            const row = document.createElement("label");
+
+            const box = document.createElement("input");
+
+            box.type = "checkbox";
+
+            box.checked = h.done.includes(k);
+
+            box.onchange = () => {
+
+                if (box.checked) {
+                    h.done.push(k);
+                } else {
+                    h.done = h.done.filter(
+                        d => d !== k
+                    );
+                }
+
+                storeHabits();
+            };
+
+            row.append(
+                box,
+                h.icon + " " + h.title
+            );
+
+            checks.append(row);
+        }
+    }
+
+    // Итоговая статистика
+
+    document.getElementById("hTotal").textContent =
+        total
+            ? "За месяц выполнено " +
+              filled + " из " + total +
+              " · " +
+              Math.round(100 * filled / total) +
+              "%"
+            : "Пока нет запланированных дней";
+}
+
+// Обновление привычек
+
+function drawHabits() {
+    drawMonth();
+
+    const now = new Date();
+    const today = hDate();
+
+    const index = (now.getDay() + 6) % 7;
+
+    // Привычки на сегодня
+
+    const planned = habits.filter(
+        habit => habit.days.includes(index)
+    );
+
+    const count = planned.filter(
+        habit => habit.done.includes(today)
+    ).length;
+
+    // Статистика за месяц
+
+    const month = habits.reduce(
+        (total, habit) => {
+
+            const completedDays = habit.done.filter(
+                date => date.startsWith(
+                    today.slice(0, 7)
+                )
+            );
+
+            return total + completedDays.length;
+
+        }, 0
+    );
+
+    // Круговой прогресс
+
+    const ring = document.getElementById("hRing");
+
+    ring.textContent = planned.length
+        ? count + "/" + planned.length
+        : "—";
+
+    const percentage =
+        100 * count / (planned.length || 1);
+
+    ring.style.setProperty(
+        "--part",
+        percentage + "%"
+    );
+
+    // Текст статистики
+
+    const stats = document.getElementById("hStats");
+
+    stats.textContent = (
+        planned.length
+            ? "Сегодня выполнено " +
+              count + " из " + planned.length
+            : "На сегодня нет привычек"
+    ) + " · Отметок за месяц — " + month;
+
+    const list = document.getElementById("hList");
+
+    list.replaceChildren();
+
+    // Пустой список
+
+    if (habits.length === 0) {
+
+        list.innerHTML = `
+            <div class="habit-empty">
+
+                <div class="habit-empty-icon">🌱</div>
+
+                <h3>Начни с маленького шага</h3>
+
+                <p>
+                    Добавь свою первую привычку
+                    и наблюдай за прогрессом.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    // Карточки привычек
+
+    for (const habit of habits) {
+
+        const card = document.createElement("article");
+
+        card.style.setProperty(
+            "--ink",
+            habit.color
+        );
+
+        card.innerHTML = `
+            <div class="line">
+
+                <strong></strong>
+
+                <button type="button">
+                    Удалить
+                </button>
+
+            </div>
+
+            <div class="week"></div>
+        `;
+
+        card.querySelector("strong").textContent =
+            habit.icon + " " + habit.title;
+
+        // Удаление привычки
+
+        card.querySelector("button").onclick = () => {
+
+            const confirmed = confirm(
+                "Удалить привычку «" +
+                habit.title +
+                "» и все её отметки?"
+            );
+
+            if (!confirmed) return;
+
+            habits = habits.filter(
+                item => item !== habit
+            );
+
+            storeHabits();
+        };
+
+        // Дни текущей недели
+
+        week.forEach((day, i) => {
+
+            const date = new Date(now);
+
+            date.setDate(
+                now.getDate() + i - index
+            );
+
+            const key = dateToInputValue(date);
+
+            const btn = document.createElement("button");
+
+            btn.type = "button";
+
+            const done = habit.done.includes(key);
+
+            // Запрещаем отметки будущих дней
+
+            btn.disabled =
+                !habit.days.includes(i) ||
+                key > today ||
+                key < habit.start;
+
+            btn.innerHTML =
+                day + "<br>" +
+                (done ? "✓" : date.getDate());
+
+            btn.setAttribute(
+                "aria-pressed",
+                String(done)
+            );
+
+            // Выделение сегодняшнего дня
+
+            if (i === index) {
+                btn.className = "current";
+            }
+
+            // Отметка выполнения
+
+            btn.onclick = () => {
+
+                if (done) {
+
+                    habit.done = habit.done.filter(
+                        date => date !== key
+                    );
+
+                } else {
+
+                    habit.done.push(key);
+                }
+
+                storeHabits();
+            };
+
+            card.querySelector(".week").append(btn);
+        });
+
+        list.append(card);
+    }
+}
+
+// Первоначальная загрузка
+
+drawHabits();
 const savedPage = localStorage.getItem("lastPage") || "home";
 showPage(savedPage);
 
@@ -1642,11 +2334,14 @@ if (lumiBunny && bunnyContainer instanceof HTMLElement) {
 
             sparkle.setAttribute("aria-hidden", "true");
 
-            sparkle.style.left =
-                (20 + Math.random() * 60) + "%";
+            const leftSide = Math.random() < 0.5;
+
+            sparkle.style.left = leftSide
+                ? (3 + Math.random() * 12) + "%"
+                : (83 + Math.random() * 10) + "%";
 
             sparkle.style.top =
-                (35 + Math.random() * 35) + "%";
+                (25 + Math.random() * 40) + "%";
 
             sparkle.style.fontSize =
                 (12 + Math.random() * 14) + "px";
