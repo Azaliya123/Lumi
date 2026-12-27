@@ -2975,3 +2975,557 @@ html[data-theme="dark"] {
         font-size: 25px;
     }
 }
+.task-filter-row { gap: 12px; align-items: center; flex-wrap: wrap; }
+#taskSearch {
+    flex: 1 1 165px;
+    min-width: 0;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    font: inherit;
+}
+#taskSearch:focus-visible { outline: 2px solid currentColor; }
+
+.extras{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:22px}
+.tile{padding:22px;border-radius:26px;background:var(--bg-card);color:var(--text-heading);min-width:0;box-shadow:0 6px 26px #60408009;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tile button,.tile select,.more select{background:var(--bg-soft);color:var(--text-purple);font:inherit;font-size:14px;border:0;border-radius:15px;padding:10px 12px;cursor:pointer;transition:transform .2s}
+.tile button:hover{transform:translateY(-2px)}
+.tile #start{background:var(--color-primary);color:white;flex:1}
+#clock{text-align:center;font-size:42px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.friend{text-align:center;font-size:14px;color:var(--text-secondary)}
+#kitty{padding:0;background:none}
+#kitty svg{width:105px;transition:transform .3s}
+#kitty:active svg{transform:rotate(-9deg) scale(1.1)}
+#bars{display:flex;align-items:end;gap:1%;height:100px}
+#bars div{flex:1;text-align:center;font-size:12px}
+#bars i{display:block;background:var(--color-primary);border-radius:10px;margin-bottom:6px;transform-origin:bottom;animation:rise .45s}
+@keyframes rise{from{transform:scaleY(.1)}}
+.more{margin:12px 0;color:var(--text-secondary);font-size:14px}
+.more summary{cursor:pointer;padding:10px 0;color:var(--text-purple)}
+.more label,.more select{display:block;margin-top:8px}
+.more textarea{min-height:75px}
+.task-content small,.step{display:block;overflow-wrap:anywhere;margin-top:7px;color:var(--text-purple);font-size:14px}
+.step{cursor:pointer;color:var(--text-secondary)}
+.step input[type=checkbox]{width:16px;height:16px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--color-primary)}
+.step:has(:checked){text-decoration:line-through}
+@media(max-width:1120px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.friend{grid-column:1/-1}}
+@media(max-width:600px){.extras{grid-template-columns:1fr}.tile{padding:18px}.main-content{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.task-form-modal{max-height:calc(var(--tg-viewport-stable-height,100dvh) - 36px);overflow:auto}.modal input,.modal textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:701px){
+.welcome-card{display:flex!important;align-items:center;justify-content:space-between;padding:38px 44px}
+.welcome-card[style*="display: none"]{display:none!important}
+.welcome-card .welcome-decoration{position:relative;inset:auto;margin:0 9% 0 14px;color:var(--text-purple);transform:rotate(-8deg)}
+.welcome-decoration svg{width:112px;height:112px}
+.welcome-card .welcome-label{font-weight:600;letter-spacing:1.6px;font-size:12px;color:var(--text-purple)}
+.welcome-content h2{font-size:clamp(26px,2.6vw,40px);letter-spacing:-1px;margin:10px 0}
+}
+/* Дополнительные элементы календаря */
+
+#selectedDateTasks .add-task-btn {
+    margin: 15px 0;
+    padding: 12px 20px;
+    border-radius: 16px;
+    transition: 0.25s ease;
+}
+
+#selectedDateTasks .add-task-btn:hover {
+    transform: translateY(-2px);
+}
+
+.calendar-task-item .task-content {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.calendar-task-item small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-purple);
+    font-size: 13px;
+}
+
+.calendar-task-item .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.calendar-task-item .step input {
+    accent-color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+    #selectedDateTasks .add-task-btn {
+        width: 100%;
+    }
+}
+
+/* ================================
+   МЕНЮ ЗАДАЧ В КАЛЕНДАРЕ
+================================ */
+
+.calendar-task-item .task-menu {
+    top: auto;
+    bottom: 100%;
+    z-index: 10;
+}
+
+.calendar-task-item .task-content {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .calendar-task-item .task-content {
+        flex: 0 0 100%;
+    }
+
+    .calendar-task-item {
+        justify-content: space-between;
+    }
+
+}
+/* ================================
+   УЛУЧШЕННЫЙ КАЛЕНДАРЬ LUMI
+================================ */
+
+/* Сегодняшняя дата */
+
+.calendar-day.today {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+/* Просроченные задачи */
+
+.calendar-day.has-task.late::after {
+    background: #dd526b;
+}
+
+/* Все задачи выполнены */
+
+.calendar-day.has-task.done::after {
+    background: #399870;
+}
+
+/* Отображение просрочки */
+
+.task-content small.late {
+    color: var(--text-main);
+    border-left: 3px solid #dd526b;
+    padding-left: 6px;
+}
+
+/* ================================
+   ЗАЙЧИК LUMI
+================================ */
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card .welcome-decoration {
+    position: absolute;
+    display: block;
+    right: 7%;
+    bottom: -5px;
+    top: auto;
+    left: auto;
+    width: 190px;
+    height: auto;
+    margin: 0;
+    transform: none;
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+.welcome-card .welcome-decoration .lumi-bunny {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    animation: bunnyBreathing 4s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+/* Плавное дыхание */
+
+@keyframes bunnyBreathing {
+    0%, 100% {
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Моргание */
+
+.bunny-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bunnyBlink 5s infinite;
+}
+
+@keyframes bunnyBlink {
+    0%, 42%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    45% {
+        transform: scaleY(0.08);
+    }
+}
+
+/* Левое ушко */
+
+.bunny-ear-left {
+    transform-origin: 85px 99px;
+    animation: leftEarMove 6s ease-in-out infinite;
+}
+
+@keyframes leftEarMove {
+    0%, 60%, 80%, 100% {
+        transform: rotate(0deg);
+    }
+
+    65% {
+        transform: rotate(-12deg);
+    }
+
+    72% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Правое ушко */
+
+.bunny-ear-right {
+    transform-origin: 135px 99px;
+    animation: rightEarMove 7s ease-in-out infinite;
+}
+
+@keyframes rightEarMove {
+    0%, 30%, 50%, 100% {
+        transform: rotate(0deg);
+    }
+
+    35% {
+        transform: rotate(13deg);
+    }
+
+    43% {
+        transform: rotate(-5deg);
+    }
+}
+
+/* Мерцание звёздочек */
+
+.bunny-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bunnySparkle 3s ease-in-out infinite;
+}
+
+.star-two {
+    animation-delay: 1.5s;
+}
+
+@keyframes bunnySparkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Реакция на наведение */
+
+.welcome-card .welcome-decoration:hover {
+    transform: translateY(-9px);
+}
+
+.welcome-card .welcome-decoration:active {
+    transform: translateY(-3px) scale(0.95);
+}
+
+/* Место для текста */
+
+.welcome-card .welcome-content {
+    max-width: calc(100% - 210px);
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+    .welcome-card .welcome-decoration {
+        width: 150px;
+        right: 4%;
+    }
+
+    .welcome-card .welcome-content {
+        max-width: calc(100% - 155px);
+    }
+}
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+    .welcome-card .welcome-decoration {
+        display: block;
+        width: 110px;
+        right: 8px;
+        bottom: -3px;
+    }
+
+    .welcome-card .welcome-content {
+        max-width: calc(100% - 100px);
+    }
+}
+
+/* Отключение движения по настройкам устройства */
+
+@media (prefers-reduced-motion: reduce) {
+    .lumi-bunny,
+    .bunny-eyes,
+    .bunny-ear-left,
+    .bunny-ear-right,
+    .bunny-star {
+        animation: none !important;
+    }
+}
+/* ================================
+   ЗАЙЧИК ДЕРЖИТСЯ ЗА КАРТОЧКУ
+================================ */
+
+.welcome-card {
+    overflow: visible;
+}
+
+.welcome-card::before {
+    clip-path: inset(50% 0 0);
+}
+
+.welcome-card .welcome-decoration {
+    bottom: -7px;
+    transform: none !important;
+}
+
+.welcome-card .welcome-decoration .lumi-bunny {
+    animation: none;
+    overflow: visible;
+}
+
+/* Движение головы */
+
+.bunny-head {
+    transform-origin: 110px 180px;
+    animation: peek 5s ease-in-out infinite;
+}
+
+/* Зайчик слегка наклоняет голову */
+
+@keyframes peek {
+
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(3deg);
+    }
+}
+
+/* Адаптация под телефоны */
+
+@media (max-width: 600px) {
+
+    .welcome-card .welcome-decoration {
+        bottom: -4px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bunny-head {
+        animation: none;
+    }
+
+}
+
+/* ================================
+   ИНТЕРАКТИВНЫЙ ЗАЙЧИК LUMI
+================================ */
+
+.welcome-decoration {
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.welcome-decoration:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+    border-radius: 40%;
+}
+
+/* Реакция 1 — зажмуривается */
+
+.lumi-bunny.happy .bunny-eyes {
+    animation: happyEyes 1.2s ease-in-out;
+}
+
+@keyframes happyEyes {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+
+    20%, 75% {
+        transform: scaleY(0.12);
+    }
+}
+
+/* Реакция 2 — шевелит ушками */
+
+.lumi-bunny.wiggle .bunny-ear-left {
+    animation: wiggleLeft 1.2s ease-in-out;
+}
+
+.lumi-bunny.wiggle .bunny-ear-right {
+    animation: wiggleRight 1.2s ease-in-out;
+}
+
+@keyframes wiggleLeft {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20%, 60% {
+        transform: rotate(-20deg);
+    }
+
+    40%, 80% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes wiggleRight {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20%, 60% {
+        transform: rotate(20deg);
+    }
+
+    40%, 80% {
+        transform: rotate(-8deg);
+    }
+}
+
+/* Реакция 3 — звёздочки */
+
+.lumi-sparkle {
+    position: absolute;
+    pointer-events: none;
+    color: var(--color-primary);
+    font-size: 20px;
+    z-index: 10;
+    animation: flySparkle 1.2s ease-out forwards;
+}
+
+@keyframes flySparkle {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--spark-x), var(--spark-y))
+            rotate(120deg)
+            scale(1.2);
+    }
+}
+
+/* Реакция 4 — смущение */
+
+.lumi-bunny.shy ellipse[fill="#ffcad9"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bunnyBlush 1.5s ease-in-out;
+}
+
+@keyframes bunnyBlush {
+    0%, 100% {
+        fill: #ffcad9;
+        transform: scale(1);
+    }
+
+    40%, 65% {
+        fill: #ff8eaf;
+        transform: scale(1.25);
+    }
+}
+
+.lumi-bunny.shy .bunny-head {
+    animation: shyHead 1.5s ease-in-out;
+}
+
+@keyframes shyHead {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(3px) rotate(-7deg);
+    }
+}
+
+/* Реакция 5 — любопытство */
+
+.lumi-bunny.curious .bunny-head {
+    animation: curiousHead 1.5s ease-in-out;
+}
+
+@keyframes curiousHead {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(9deg);
+    }
+
+    65% {
+        transform: rotate(-7deg);
+    }
+}
+
+/* Настройки доступности */
+
+@media (prefers-reduced-motion: reduce) {
+    .lumi-bunny *,
+    .lumi-sparkle {
+        animation: none !important;
+    }
+}

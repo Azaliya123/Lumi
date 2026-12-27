@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+    <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
 
     <title>Lumi — твой планировщик</title>
     <link rel="stylesheet" href="style.css">
@@ -43,10 +43,649 @@
             </div>
 
             <div class="welcome-decoration" aria-hidden="true">
-                <svg
-                    viewBox="0 0 100 100"
-                    width="90"
-                    height="90"
-                    fill="none"
+                <svg class="lumi-bunny"
+     viewBox="0 0 220 190"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <g stroke="#936b92"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+       <g class="bunny-head">
+
+        <!-- Левое ушко -->
+        <g class="bunny-ear-left">
+            <ellipse cx="77" cy="61"
+                     rx="20" ry="52"
+                     transform="rotate(-15 77 61)"
+                     fill="#fffaf7"/>
+
+            <ellipse cx="77" cy="59"
+                     rx="10" ry="39"
+                     transform="rotate(-15 77 59)"
+                     fill="#ffcbdc"
+                     stroke="none"/>
+        </g>
+
+        <!-- Правое ушко -->
+        <g class="bunny-ear-right">
+            <ellipse cx="143" cy="61"
+                     rx="20" ry="52"
+                     transform="rotate(15 143 61)"
+                     fill="#fffaf7"/>
+
+            <ellipse cx="143" cy="59"
+                     rx="10" ry="39"
+                     transform="rotate(15 143 59)"
+                     fill="#ffcbdc"
+                     stroke="none"/>
+        </g>
+
+        <!-- Голова -->
+        <ellipse cx="110" cy="127"
+                 rx="69" ry="56"
+                 fill="#fffaf7"/>
+
+        <!-- Щёчки -->
+        <ellipse cx="67" cy="142"
+                 rx="13" ry="8"
+                 fill="#ffcad9"
+                 stroke="none"/>
+
+        <ellipse cx="153" cy="142"
+                 rx="13" ry="8"
+                 fill="#ffcad9"
+                 stroke="none"/>
+
+        <!-- Глазки -->
+        <g class="bunny-eyes" stroke="none">
+
+            <ellipse cx="85" cy="124"
+                     rx="6" ry="8"
+                     fill="#59435c"/>
+
+            <ellipse cx="135" cy="124"
+                     rx="6" ry="8"
+                     fill="#59435c"/>
+
+            <circle cx="87" cy="121"
+                    r="2" fill="white"/>
+
+            <circle cx="137" cy="121"
+                    r="2" fill="white"/>
+
+        </g>
+
+        <!-- Носик -->
+        <path d="M105 134 Q110 131 115 134
+                 L110 139 Z"
+              fill="#ee9eb9"
+              stroke="#d989a6"/>
+
+        <!-- Улыбка -->
+        <path d="M110 139
+                 Q103 150 97 141
+                 M110 139
+                 Q117 150 123 141"
+              fill="none"/>
+
+        <!-- Усики -->
+        <path d="M48 135 L26 130
+                 M48 144 L28 148
+                 M172 135 L194 130
+                 M172 144 L192 148"
+              fill="none"
+              stroke-width="1.8"/>
+
+        <!-- Бантик -->
+        <g class="bunny-bow"
+           fill="var(--color-primary)">
+
+            <path d="M151 83
+                     Q126 60 132 87
+                     Q135 99 151 88Z"/>
+
+            <path d="M151 83
+                     Q174 59 173 86
+                     Q170 99 151 88Z"/>
+
+            <circle cx="152" cy="85" r="7"/>
+
+        </g>
+
+        <!-- Лапки -->
+        </g>
+
+        <!-- Новые лапки зайчика -->
+
+        <g id="lumi-paw" fill="#fffaf7">
+
+            <path
+                d="M45 180
+                C45 156 88 155 88 180
+                C88 199 45 199 45 180Z"
+            />
+
+            <!-- Пальчики -->
+
+            <path
+                d="M59 191 Q57 188 59 183
+                M73 191 Q75 188 73 183"
+                fill="none"
+                stroke-width="1.7"
+            />
+
+        </g>
+
+        <!-- Вторая лапка -->
+
+        <use href="#lumi-paw" x="87"/>
+
+    </g>
+
+    <!-- Звёздочки -->
+    <g fill="var(--color-primary)">
+
+        <path class="bunny-star star-one"
+              d="M28 55 Q30 68 41 70
+                 Q30 72 28 85
+                 Q26 72 15 70
+                 Q26 68 28 55Z"/>
+
+        <path class="bunny-star star-two"
+              d="M190 73 Q192 84 202 86
+                 Q192 88 190 99
+                 Q188 88 178 86
+                 Q188 84 190 73Z"/>
+
+    </g>
+
+</svg>
+            </div>
+        </section>
+
+            <section class="upcoming-section" id="upcomingSection">
+
+                <div class="dashboard-grid">
+
+                    
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <h3>Твой прогресс </h3>
+                            <span id="progressCount">0/0</span>
+                        </div>
+
+                        <div class="progress-content">
+                            <div
+                                class="progress-ring"
+                                id="progressFill"
+                                role="progressbar"
+                                aria-label="Выполнение задач"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0"
+                            >
+                                <div class="progress-ring-inner">
+                                    <span id="progressPercentage">0%</span>
+                                    <span class="progress-ring-label">выполнено</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-info">
+                                <h4>Ты молодец!</h4>
+                                <p>Каждый выполненный шаг приближает тебя к цели.</p>
+                            </div>
+                        </div>
+
+                        <p id="motivationText">Я верю в тебя! </p>
+                    </div>
+
+
+                    <div class="upcoming-panel">
+
+                        <div class="section-header">
+                            <div>
+                                <h2>Ближайшие задачи</h2>
+                                <p>Вот что тебя ждёт впереди </p>
+                            </div>
+
+                            <button class="view-all-btn" id="viewAllTasks" type="button">
+                                Все задачи →
+                            </button>
+                        </div>
+
+                        <div class="upcoming-list" id="upcomingList"></div>
+
+                    </div>
+
+                </div>
+
+            <div class="extras">
+<div class="tile"><div class="line"><h3>Мой ритм</h3><select id="period" aria-label="Период"><option value="7">7 дней</option><option value="30">30 дней</option></select></div>
+<div id="bars"></div><small id="summary"></small></div>
+<div class="tile focus"><div class="line"><h3 id="mode">Фокус</h3><button id="switch">Перерыв</button></div>
+<div id="clock" role="timer"></div><div class="line"><button id="start"></button><button id="reset">Сбросить</button></div></div>
+<div class="tile friend"><button id="kitty" aria-label="Погладить котика"><svg width="148" viewBox="0 0 160 110" aria-hidden="true" fill="#d9c6ef" stroke="#745594" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="80" cy="91" rx="72" ry="9" fill="#ece3fa" stroke="none"/>
+                        <ellipse cx="94" cy="65" rx="50" ry="29"/>
+                        <path d="M17 65L19 32L39 46Q50 43 59 46L78 32L80 67Q80 92 48 92T17 65Z"/>
+                        <path d="M30 66q6 7 12 0m13 0q6 7 12 0M46 73h5l-2 2zM94 20h12L94 32h12m9-26h16l-16 16h16" fill="none"/>
+                        <path d="M140 56Q160 99 80 92Q65 82 81 77Q128 83 128 65"/>
+                    </svg></button><p aria-live="polite" id="tip">Мур! Нажми на меня за подсказкой.</p><button id="quick">＋ Добавить задачу</button></div>
+</div></section>
+
+            <section class="tasks-section" id="tasksSection">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Мои задачи</h2>
+                        <p>Всё начинается с маленького шага</p>
+                    </div>
+
+                    <button class="add-task-btn" id="openForm" type="button">
+                        + Добавить задачу
+                    </button>
+                </div>
+
+                <div class="task-filter-row">
+                    <input type="search" id="taskSearch" aria-label="Поиск по названию, описанию и категории" placeholder="Найти задачу…">
+                    <div class="task-filter-wrap">
+
+                        <button
+                            class="task-filter-toggle"
+                            id="taskFilterToggle"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="taskFilterMenu"
+                        >
+                            <span id="taskFilterLabel">Все задачи</span>
+                            <span>⌄</span>
+                        </button>
+
+                        <div class="task-filter-menu" id="taskFilterMenu">
+                            <button class="task-filter-option active" data-filter="all" type="button">
+                                Все задачи
+                            </button>
+
+                            <button class="task-filter-option" data-filter="active" type="button">
+                                Активные
+                            </button>
+
+                            <button class="task-filter-option" data-filter="completed" type="button">
+                                Выполненные
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tasks-card" id="tasksList"></div>
+
+            </section>
+
+            <section class="calendar-section" id="calendarSection">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Мой календарь</h2>
+                        <p>Планируй свои дни с удовольствием </p>
+                    </div>
+                </div>
+
+                <div class="calendar-card">
+
+                    <div class="calendar-header">
+                        <button type="button" id="prevMonth" aria-label="Предыдущий месяц">
+                            ←
+                        </button>
+
+                        <h3 id="monthTitle"></h3>
+
+                        <button type="button" id="nextMonth" aria-label="Следующий месяц">
+                            →
+                        </button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Пн</span>
+                        <span>Вт</span>
+                        <span>Ср</span>
+                        <span>Чт</span>
+                        <span>Пт</span>
+                        <span>Сб</span>
+                        <span>Вс</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                    <div class="selected-day-tasks">
+                        <h3 id="selectedDateTitle">Задачи на выбранный день</h3>
+                        <div id="selectedDateTasks">
+                            <p>Выбери дату в календаре</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="design-section" id="designSection">
+
+                <div class="design-heading">
+                    <h2>Оформление Lumi</h2>
+                    <p>Выбери цветовую тему, которая тебе нравится </p>
+                </div>
+
+                <div class="themes-grid">
+
+                    <button class="theme-card" type="button" data-theme-choice="lavender">
+                        <div class="theme-preview theme-preview-lavender">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <span class="theme-name">Lavender</span>
+                        <span class="theme-description">Нежная лаванда</span>
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button class="theme-card" type="button" data-theme-choice="pink">
+                        <div class="theme-preview theme-preview-pink">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <span class="theme-name">Pink</span>
+                        <span class="theme-description">Мягкие розовые оттенки</span>
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button class="theme-card" type="button" data-theme-choice="green">
+                        <div class="theme-preview theme-preview-green">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <span class="theme-name">Green</span>
+                        <span class="theme-description">Спокойная зелень</span>
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button class="theme-card" type="button" data-theme-choice="blue">
+                        <div class="theme-preview theme-preview-blue">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <span class="theme-name">Blue</span>
+                        <span class="theme-description">Свежие голубые оттенки</span>
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button class="theme-card" type="button" data-theme-choice="dark">
+                        <div class="theme-preview theme-preview-dark">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <span class="theme-name">Dark</span>
+                        <span class="theme-description">Тёмная тема</span>
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Окно добавления задачи -->
+    <div class="modal-overlay" id="taskForm" aria-hidden="true">
+        <div
+            class="modal task-form-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="taskFormTitle"
+        >
+
+            <div class="task-form-heading">
+                <div class="modal-icon">✦</div>
+                <div>
+                    <h3 id="taskFormTitle">Новая задача</h3>
+                </div>
+            </div>
+
+            <form class="task-form-fields" id="taskCreateForm">
+
+                <label for="taskTitle">Название задачи</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Например, подготовить проект"
                 >
-                    <path
+
+                <label for="taskDescription">
+                    Описание
+                    <span class="optional-label">необязательно</span>
+                </label>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Добавь подробности, если нужно..."
+                ></textarea>
+
+                <label for="taskDateButton">Дата выполнения</label>
+
+                <input type="hidden" id="taskDate">
+
+                <button type="button" class="date-picker-trigger" id="taskDateButton">
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                        <path d="M16 3v4M8 3v4M3 10h18"></path>
+                    </svg>
+                    <span class="date-picker-label">Выбрать дату</span>
+                    <span class="date-picker-arrow">⌄</span>
+                </button>
+
+            </form>
+
+            <div class="form-buttons">
+                <button class="cancel-btn" id="cancelForm" type="button">
+                    Отмена
+                </button>
+
+                <button
+                    class="save-btn"
+                    id="saveTask"
+                    type="submit"
+                    form="taskCreateForm"
+                >
+                    Сохранить задачу
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Окно подтверждения удаления -->
+    <div class="modal-overlay" id="confirmModal" aria-hidden="true">
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmModalTitle"
+        >
+            <div class="modal-icon">✦</div>
+
+            <h3 id="confirmModalTitle">Удалить задачу?</h3>
+            <p>Ты уверена, что хочешь удалить эту задачу?</p>
+
+            <div class="modal-buttons">
+                <button class="cancel-btn" id="cancelDelete" type="button">
+                    Отмена
+                </button>
+
+                <button class="delete-confirm-btn" id="confirmDelete" type="button">
+                    Удалить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно редактирования задачи -->
+    <div class="modal-overlay" id="editModal" aria-hidden="true">
+        <div
+            class="modal task-form-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="editModalTitle"
+        >
+
+            <div class="task-form-heading">
+                <div class="modal-icon">✎</div>
+                <div>
+                    <h3 id="editModalTitle">Редактировать задачу</h3>
+                </div>
+            </div>
+
+            <form class="task-form-fields" id="taskEditForm">
+
+                <label for="editTitle">Название задачи</label>
+                <input
+                    type="text"
+                    id="editTitle"
+                    placeholder="Название задачи"
+                >
+
+                <label for="editDescription">Описание</label>
+                <textarea
+                    id="editDescription"
+                    placeholder="Описание задачи (необязательно)"
+                ></textarea>
+
+                <label for="editDateButton">Дата выполнения</label>
+
+                <input type="hidden" id="editDate">
+
+                <button
+                    type="button"
+                    class="date-picker-trigger"
+                    id="editDateButton"
+                >
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                        <path d="M16 3v4M8 3v4M3 10h18"></path>
+                    </svg>
+                    <span class="date-picker-label">Выбрать дату</span>
+                    <span class="date-picker-arrow">⌄</span>
+                </button>
+
+            </form>
+
+            <div class="form-buttons">
+                <button class="cancel-btn" id="cancelEdit" type="button">
+                    Отмена
+                </button>
+
+                <button
+                    class="save-btn"
+                    id="saveEdit"
+                    type="submit"
+                    form="taskEditForm"
+                >
+                    Сохранить
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Собственный календарь Lumi -->
+    <div class="modal-overlay" id="datePickerModal" aria-hidden="true">
+        <div
+            class="modal date-picker-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="datePickerTitle"
+        >
+
+            <div class="date-picker-header">
+                <button type="button" id="datePrevMonth" aria-label="Предыдущий месяц">
+                    ‹
+                </button>
+
+                <h3 id="datePickerTitle">
+                    <span id="datePickerMonth"></span>
+                </h3>
+
+                <button type="button" id="dateNextMonth" aria-label="Следующий месяц">
+                    ›
+                </button>
+            </div>
+
+            <div class="date-picker-weekdays">
+                <span>Пн</span>
+                <span>Вт</span>
+                <span>Ср</span>
+                <span>Чт</span>
+                <span>Пт</span>
+                <span>Сб</span>
+                <span>Вс</span>
+            </div>
+
+            <div class="date-picker-days" id="datePickerDays"></div>
+
+            <div class="date-picker-actions">
+
+                <button type="button" id="dateClearButton">
+                    Очистить
+                </button>
+
+                <button type="button" id="dateTodayButton">
+                    Сегодня
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script defer src="script.js"></script>
+</body>
+</html>

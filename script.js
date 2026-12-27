@@ -1,7 +1,7 @@
 const openForm = document.getElementById("openForm");
 const taskForm = document.getElementById("taskForm");
 const cancelForm = document.getElementById("cancelForm");
-const taskCreateForm = document.getElementById("taskCreateForm");
+const taskCreateForm = /** @type {HTMLFormElement} */ (document.getElementById("taskCreateForm"));
 
 const confirmModal = document.getElementById("confirmModal");
 const cancelDelete = document.getElementById("cancelDelete");
@@ -11,18 +11,18 @@ const progressCount = document.getElementById("progressCount");
 const progressFill = document.getElementById("progressFill");
 const motivationText = document.getElementById("motivationText");
 
-const taskTitle = document.getElementById("taskTitle");
-const taskDescription = document.getElementById("taskDescription");
-const taskDate = document.getElementById("taskDate");
+const taskTitle = /** @type {HTMLInputElement} */ (document.getElementById("taskTitle"));
+const taskDescription = /** @type {HTMLTextAreaElement} */ (document.getElementById("taskDescription"));
+const taskDate = /** @type {HTMLInputElement} */ (document.getElementById("taskDate"));
 const taskDateButton = document.getElementById("taskDateButton");
 
 const tasksList = document.getElementById("tasksList");
 
 const editModal = document.getElementById("editModal");
 const taskEditForm = document.getElementById("taskEditForm");
-const editTitle = document.getElementById("editTitle");
-const editDescription = document.getElementById("editDescription");
-const editDate = document.getElementById("editDate");
+const editTitle = /** @type {HTMLInputElement} */ (document.getElementById("editTitle"));
+const editDescription = /** @type {HTMLTextAreaElement} */ (document.getElementById("editDescription"));
+const editDate = /** @type {HTMLInputElement} */ (document.getElementById("editDate"));
 const editDateButton = document.getElementById("editDateButton");
 const cancelEdit = document.getElementById("cancelEdit");
 
@@ -44,8 +44,10 @@ const designLink = document.getElementById("designLink");
 const taskFilterToggle = document.getElementById("taskFilterToggle");
 const taskFilterMenu = document.getElementById("taskFilterMenu");
 const taskFilterLabel = document.getElementById("taskFilterLabel");
+/** @type {NodeListOf<HTMLButtonElement>} */
 const taskFilterOptions = document.querySelectorAll(".task-filter-option");
 
+/** @type {HTMLElement} */
 const welcomeCard = document.querySelector(".welcome-card");
 const upcomingSection = document.getElementById("upcomingSection");
 const upcomingList = document.getElementById("upcomingList");
@@ -61,9 +63,11 @@ const calendarDays = document.getElementById("calendarDays");
 const prevMonth = document.getElementById("prevMonth");
 const nextMonth = document.getElementById("nextMonth");
 
+/** @type {NodeListOf<HTMLButtonElement>} */
 const themeCards = document.querySelectorAll(".theme-card");
 
-const tg = window.Telegram?.WebApp;
+const telegramApp = Reflect.get(window, 'Telegram')?.WebApp;
+const tg = telegramApp?.platform && telegramApp.platform !== 'unknown' ? telegramApp : undefined;
 
 let tasks = [];
 let taskToDeleteId = null;
@@ -287,6 +291,7 @@ document.addEventListener("click", (event) => {
     if (
         taskFilterMenu &&
         taskFilterToggle &&
+        event.target instanceof Node &&
         !taskFilterMenu.contains(event.target) &&
         !taskFilterToggle.contains(event.target)
     ) {
@@ -398,7 +403,7 @@ function renderDatePicker() {
         const dayButton = document.createElement("button");
         dayButton.type = "button";
         dayButton.className = "date-picker-day";
-        dayButton.textContent = day;
+        dayButton.textContent = String(day);
 
         const date = new Date(year, month, day);
         const dateValue = dateToInputValue(date);
@@ -475,6 +480,7 @@ function showPage(page) {
         upcomingSection.style.display = "block";
         homeLink.classList.add("active");
     } else if (currentPage === "tasks") {
+        renderTasks();
         tasksSection.style.display = "block";
         tasksLink.classList.add("active");
     } else if (currentPage === "calendar") {
@@ -519,7 +525,7 @@ function renderCalendar() {
         const dayElement = document.createElement("button");
         dayElement.type = "button";
         dayElement.className = "calendar-day";
-        dayElement.textContent = day;
+        dayElement.textContent = String(day);
 
         const dayDate = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         dayElement.dataset.date = dayDate;
@@ -537,7 +543,7 @@ function renderCalendar() {
             dayElement.classList.add("has-task");
             const taskCount = document.createElement("span");
             taskCount.className = "calendar-task-count";
-            taskCount.textContent = dayTasksCount;
+            taskCount.textContent = String(dayTasksCount);
             dayElement.appendChild(taskCount);
         }
 
@@ -549,8 +555,21 @@ function renderCalendar() {
             showTasksForDate(dayDate);
         });
 
-        calendarDays.appendChild(dayElement);
+        if (dayTasksCount) {
+        const list = tasks.filter(
+            t => t.date === dayDate
+        );
+
+        if (list.some(overdue)) {
+            dayElement.classList.add("late");
+        } else if (list.every(t => t.completed)) {
+            dayElement.classList.add("done");
+        }
     }
+
+    calendarDays.appendChild(dayElement);
+    }
+    refreshSelectedDateTasks();
 }
 
 
@@ -571,8 +590,27 @@ function showTasksForDate(dateValue) {
 
     const dayTasks = tasks.filter((task) => task.date === dateValue);
 
-    selectedDateTasks.innerHTML = "";
+    
+    selectedDateTasks.replaceChildren();
 
+    const add = document.createElement("button");
+
+    add.type = "button";
+    add.className = "add-task-btn";
+    add.textContent = "+ Добавить на этот день";
+
+    add.onclick = () => {
+        openForm.click();
+
+        taskDate.value = dateValue;
+
+        updateDateButton(
+            taskDate,
+            taskDateButton
+        );
+    };
+
+    selectedDateTasks.appendChild(add);
     if (dayTasks.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.textContent = "На этот день задач пока нет ";
@@ -614,7 +652,7 @@ function showTasksForDate(dateValue) {
         updateStatus();
 
         status.addEventListener("click", () => {
-            task.completed = !task.completed;
+            complete(task,!task.completed);
 
             saveTasks();
             updateProgress();
@@ -630,8 +668,19 @@ function showTasksForDate(dateValue) {
             hapticImpact("light");
         });
 
-        item.appendChild(title);
-        item.appendChild(status);
+        const info = document.createElement("div");
+
+        info.className = "task-content";
+
+        info.appendChild(title);
+
+        showExtras(info, task);
+
+        item.append(
+            info,
+            status,
+            createTaskMenu(task)
+        );
         selectedDateTasks.appendChild(item);
     });
 }
@@ -643,8 +692,10 @@ prevMonth?.addEventListener("click", () => {
         currentMonth = 11;
         currentYear--;
     }
-    localStorage.setItem("calendarMonth", currentMonth);
-    localStorage.setItem("calendarYear", currentYear);
+    localStorage.removeItem("selectedCalendarDate");
+    showTasksForDate("");
+    localStorage.setItem("calendarMonth", String(currentMonth));
+    localStorage.setItem("calendarYear", String(currentYear));
     renderCalendar();
 });
 
@@ -654,8 +705,10 @@ nextMonth?.addEventListener("click", () => {
         currentMonth = 0;
         currentYear++;
     }
-    localStorage.setItem("calendarMonth", currentMonth);
-    localStorage.setItem("calendarYear", currentYear);
+    localStorage.removeItem("selectedCalendarDate");
+    showTasksForDate("");
+    localStorage.setItem("calendarMonth", String(currentMonth));
+    localStorage.setItem("calendarYear", String(currentYear));
     renderCalendar();
 });
 
@@ -723,6 +776,7 @@ function resetCreateForm() {
 
 openForm?.addEventListener("click", () => {
     resetCreateForm();
+    fillExtras(taskCreateForm);
     openModal(taskForm, openForm);
 });
 
@@ -750,25 +804,55 @@ editModal?.addEventListener("click", (e) => {
     }
 });
 
+function commitForm(field, rollback) {
+    try {
+        saveTasks();
+        return true;
+    } catch (error) {
+        rollback();
+        console.error(error);
+        field.setCustomValidity("Не удалось сохранить. Проверь разрешения и свободное место в хранилище браузера.");
+        field.reportValidity();
+        field.setCustomValidity("");
+        return false;
+    }
+}
+for (const field of [taskTitle, editTitle]) {
+    field.required = true;
+    field.oninput = () => field.setCustomValidity("");
+}
+for (const [id, form] of [["saveTask",taskCreateForm],["saveEdit",taskEditForm]]) {
+    const button = document.getElementById(String(id));
+    if (button instanceof HTMLButtonElement && form instanceof HTMLFormElement) {
+        button.type = "submit";
+        button.setAttribute("form",form.id);
+    }
+}
 taskCreateForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const title = taskTitle.value.trim();
     if (!title) {
         hapticNotify("error");
         showToast("Введите название задачи!");
-        taskTitle.focus();
+        taskTitle.setCustomValidity("Введи название задачи");
+        taskTitle.reportValidity();
         return;
     }
 
-    tasks.push({
+    const created = {
+        ...readExtras(taskCreateForm),
         id: generateTaskId(),
         title,
         description: taskDescription.value,
         date: taskDate.value,
         completed: false
-    });
-
-    saveTasks();
+    };
+    tasks.push(created);
+    if (!commitForm(taskTitle, () => tasks.pop())) return;
+    taskSearch.value = "";
+    currentTaskFilter = "all";
+    taskFilterLabel.textContent = "Все задачи";
+    taskFilterOptions.forEach(button => button.classList.toggle("active",button.dataset.filter === "all"));
     renderTasks();
     updateProgress();
     updateMotivation();
@@ -785,7 +869,8 @@ taskEditForm?.addEventListener("submit", (e) => {
     if (!title) {
         hapticNotify("error");
         showToast("Введите название задачи!");
-        editTitle.focus();
+        editTitle.setCustomValidity("Введи название задачи");
+        editTitle.reportValidity();
         return;
     }
 
@@ -796,11 +881,12 @@ taskEditForm?.addEventListener("submit", (e) => {
         return;
     }
 
+    const previous = {...task};
     task.title = title;
     task.description = editDescription.value;
     task.date = editDate.value;
-
-    saveTasks();
+    Object.assign(task,readExtras(taskEditForm,task));
+    if (!commitForm(editTitle, () => Object.assign(task,previous))) return;
     renderTasks();
     updateProgress();
     updateMotivation();
@@ -851,7 +937,7 @@ confirmDelete?.addEventListener("click", () => {
 
 // Хранилище: localStorage + CloudStorage fallback
 function cloudSet(key, value) {
-    const cloud = tg?.CloudStorage;
+    const cloud = tg?.isVersionAtLeast?.("6.9") ? tg.CloudStorage : undefined;
     if (!cloud?.setItem) return;
     try {
         cloud.setItem(key, String(value).slice(0, 4096), () => {});
@@ -954,6 +1040,7 @@ function createTaskMenu(task) {
 
     editOption.addEventListener("click", () => {
         taskToEditId = task.id;
+        fillExtras(taskEditForm,task);
         editTitle.value = task.title;
         editDescription.value = task.description;
         editDate.value = task.date || "";
@@ -1055,7 +1142,7 @@ function displayTask(task) {
     }
 
     checkbox.addEventListener("change", () => {
-        task.completed = checkbox.checked;
+        complete(task,checkbox.checked);
 
         hapticImpact("light");
 
@@ -1077,6 +1164,7 @@ function displayTask(task) {
 
     taskContent.insertBefore(taskHeader, taskContent.firstChild);
     taskContent.appendChild(date);
+    showExtras(taskContent,task);
 
     newTask.appendChild(checkbox);
     newTask.appendChild(taskContent);
@@ -1111,7 +1199,7 @@ function updateProgress() {
 
     progressFill.style.setProperty("--progress", percentage + "%");
 
-    progressFill.setAttribute("aria-valuenow", percentage);
+    progressFill.setAttribute("aria-valuenow", String(percentage));
 
     document.getElementById("progressPercentage").textContent =
         percentage + "%";
@@ -1186,15 +1274,25 @@ function updateMotivation() {
     savePhrase(motivationText.textContent);
 }
 
-function renderTasks() {
-    renderUpcomingTasks();
+const taskSearch = /** @type {HTMLInputElement} */ (document.getElementById("taskSearch") || document.createElement("input"));
+taskSearch.addEventListener("input", () => renderTasks(true));
+
+function renderTasks(searchOnly = false) {
+    if (!searchOnly) {renderUpcomingTasks(); chart();}
+    const query = taskSearch.value.trim().toLowerCase();
     tasksList.innerHTML = "";
 
     if (tasks.length === 0) {
         tasksList.innerHTML = `
             <div class="empty-state">
                 <div class="empty-state-illustration">
-                    <img src="images/cat.png" alt="Спящий котик">
+                    <svg width="148" viewBox="0 0 160 110" aria-hidden="true" fill="#d9c6ef" stroke="#745594" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="80" cy="91" rx="72" ry="9" fill="#ece3fa" stroke="none"/>
+                        <ellipse cx="94" cy="65" rx="50" ry="29"/>
+                        <path d="M17 65L19 32L39 46Q50 43 59 46L78 32L80 67Q80 92 48 92T17 65Z"/>
+                        <path d="M30 66q6 7 12 0m13 0q6 7 12 0M46 73h5l-2 2zM94 20h12L94 32h12m9-26h16l-16 16h16" fill="none"/>
+                        <path d="M140 56Q160 99 80 92Q65 82 81 77Q128 83 128 65"/>
+                    </svg>
                 </div>
                 <h3>Пока здесь пусто </h3>
                 <p>Все большие дела начинаются с маленького шага. Добавь свою первую задачу!</p>
@@ -1214,10 +1312,15 @@ function renderTasks() {
         filteredTasks = tasks.filter((t) => t.completed);
     }
 
+    if (query) {
+        filteredTasks = filteredTasks.filter(task =>
+            [task.title, task.description, task.category || ""].some(value => value.toLowerCase().includes(query))
+        );
+    }
     if (filteredTasks.length === 0) {
         const emptyMessage = document.createElement("div");
         emptyMessage.className = "filter-empty-state";
-        emptyMessage.textContent =
+        emptyMessage.textContent = query ? "Ничего не найдено. Измени запрос или фильтр." :
             currentTaskFilter === "active"
                 ? "Все задачи выполнены! "
                 : "Здесь пока нет выполненных задач.";
@@ -1227,6 +1330,7 @@ function renderTasks() {
 
     const sortedTasks = [...filteredTasks].sort((a, b) => {
         if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (!!a.important !== !!b.important) return a.important ? -1 : 1;
         if (!a.date && b.date) return 1;
         if (a.date && !b.date) return -1;
         if (!a.date && !b.date) return 0;
@@ -1236,11 +1340,202 @@ function renderTasks() {
     sortedTasks.forEach((task, index) => {
         displayTask(task);
         const el = tasksList.lastElementChild;
-        if (el) el.style.animationDelay = `${index * 0.08}s`;
+        if (el instanceof HTMLElement) el.style.animationDelay = `${query ? 0 : Math.min(index, 5) * 0.055}s`;
     });
 }
 
-// Инициализация
+const el = id => document.getElementById(id);
+for(const form of [taskCreateForm,taskEditForm]){
+    form.insertAdjacentHTML('beforeend',`<details class="more"><summary>Категория, приоритет, повтор и подзадачи</summary>
+    <label>Категория<input name="category" maxlength="32" placeholder="Учёба, дом…"></label>
+    <div class="line"><label>Приоритет<select name="priority"><option>Обычный</option><option>Важный</option></select></label>
+    <label>Повтор<select name="repeat"><option value="0">Никогда</option><option value="1">Каждый день</option><option value="7">Каждую неделю</option></select></label></div>
+    <label>Подзадачи<textarea name="steps" placeholder="По одной на строку"></textarea></label></details>`);
+}
+function fillExtras(form,t={}){
+    const f=form.elements;
+    f.dueTime.value = t.time || "";
+    f.category.value=t.category||'';
+    f.priority.selectedIndex=t.important?1:0;
+    f.repeat.value=t.repeat||0;
+    f.steps.value=(t.steps||[]).map(x=>x.text).join('\n');
+    form.querySelector('details').open=!!(t.category||t.repeat||t.important||t.steps?.length);
+}
+function readExtras(form,t={}){
+    const f=form.elements;
+    const old=[...(t.steps||[])];
+    const steps=f.steps.value.split('\n').map(x=>x.trim()).filter(Boolean).map(text=>{
+        const i=old.findIndex(x=>x.text===text);
+        return i<0?{text,done:false}:old.splice(i,1)[0];
+    });
+    return {
+        time: f.dueTime.value,
+        category: f.category.value.trim(),
+        important: !!f.priority.selectedIndex,
+        repeat: +f.repeat.value,
+        steps
+    };
+}
+function showExtras(box,t){
+        const late = overdue(t);
+
+        if (t.time || late) {
+            const note = document.createElement("small");
+
+            note.textContent = [
+                t.time,
+                late && "Просрочено"
+            ].filter(Boolean).join(" · ");
+
+            if (late) {
+                note.className = "late";
+            }
+
+            box.append(note);
+        }
+    const badge=document.createElement('small');
+    badge.textContent=[t.important?'★ Важно':'',t.category,t.repeat===1?'↻ Ежедневно':t.repeat===7?'↻ Еженедельно':''].filter(Boolean).join(' · ');
+    if(badge.textContent)box.append(badge);
+    for(const step of t.steps||[]){
+        const label=document.createElement('label'),cb=document.createElement('input');
+        label.className='step';
+        cb.type='checkbox';cb.checked=step.done;
+        cb.onchange=()=>{step.done=cb.checked;saveTasks()};
+        label.append(cb,step.text);box.append(label);
+    }
+}
+function complete(t,done){
+    t.completed=done;
+    t.finished=done?dateToInputValue(new Date()):null;
+    if(!done||!t.repeat||t.spawned)return;
+    const date=new Date((t.date||t.finished)+'T12:00:00');
+    const today=new Date(t.finished+'T12:00:00');
+    do {date.setDate(date.getDate()+Number(t.repeat))} while(date<=today);
+    const next={...t,id:generateTaskId(),date:dateToInputValue(date),completed:false,finished:null,
+        steps:(t.steps||[]).map(x=>({...x,done:false}))};
+    t.spawned=next.id;
+    tasks.push(next);
+}
+function chart(){
+    if (!el("period") || !el("bars") || !el("summary")) return;
+    const n=Number((/** @type {HTMLSelectElement} */ (el('period'))).value);
+    const days=Array.from({length:n},(_,i)=>{
+        const d=new Date();d.setDate(d.getDate()+i-n+1);
+        return {d,count:tasks.filter(t=>t.completed&&t.finished===dateToInputValue(d)).length};
+    });
+    const max=Math.max(1,...days.map(x=>x.count));
+    el('bars').replaceChildren();
+    for(const {d,count} of days){
+        const bar=document.createElement('div');
+        bar.title=d.toLocaleDateString('ru')+' · '+count;
+        bar.setAttribute('aria-label',bar.title);
+        bar.setAttribute('role','img');
+        bar.innerHTML='<i style="height:'+ (4+count/max*66)+'px"></i>';
+        if(n===7) bar.append(d.toLocaleDateString('ru',{weekday:'short'}));
+        el('bars').append(bar);
+    }
+    el('summary').textContent='Выполнено за период · '+days.reduce((a,x)=>a+x.count,0);
+}
+if(el('period')) el('period').onchange=chart;
+if(el('quick')) el('quick').onclick=()=>{showPage('tasks');openForm.click()};
+const hints=['Разбей большую задачу на пару маленьких шагов.','Пора размять плечи и отдохнуть от экрана.','Выбери одно важное дело на сегодня.'];
+let hint=0;
+if(el('kitty')) el('kitty').onclick=()=>{
+    el('tip').textContent=hints[hint++%hints.length];
+    hapticImpact('light');
+};
+if (el("clock")) {
+let timer=JSON.parse(localStorage.getItem('lumi-focus-v2')||'null')||{rest:false,left:1500,end:0};
+function storeTimer(){localStorage.setItem('lumi-focus-v2',JSON.stringify(timer))}
+function changeMode(rest){
+    timer={rest,left:rest?300:1500,end:0};
+    storeTimer();tick();
+}
+function tick(){
+    if(timer.end){
+        timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));
+        if(!timer.left){
+            showToast(timer.rest?'Перерыв окончен':'Время отдохнуть!');
+            changeMode(!timer.rest);return;
+        }
+    }
+    el('clock').textContent=[Math.floor(timer.left/60),timer.left%60].map(x=>String(x).padStart(2,'0')).join(':');
+    el('mode').textContent=timer.rest?'Перерыв':'Фокус';
+    el('switch').textContent=timer.rest?'Фокус':'Перерыв';
+    el('start').textContent=timer.end?'Пауза':'Старт';
+}
+el('start').onclick=()=>{
+    timer.end=timer.end?0:Date.now()+timer.left*1000;
+    storeTimer();tick();
+};
+el('switch').onclick=()=>changeMode(!timer.rest);
+el('reset').onclick=()=>changeMode(timer.rest);
+tick();setInterval(tick,1000);
+}
+// Время выполнения задачи
+
+for (const form of [taskCreateForm, taskEditForm]) {
+    form.insertAdjacentHTML(
+        "beforeend",
+        `
+        <label>
+            Время (по желанию)
+            <input type="time" name="dueTime">
+        </label>
+        `
+    );
+}
+
+// Проверка просроченных задач
+
+function overdue(t) {
+    if (!t.date || t.completed) return false;
+
+    const now = new Date();
+    const today = dateToInputValue(now);
+
+    return t.date < today || (
+        t.date === today &&
+        !!t.time &&
+        t.time < now.toTimeString().slice(0, 5)
+    );
+}
+
+// Кнопка «Сегодня»
+
+const goToday = document.createElement("button");
+
+goToday.type = "button";
+goToday.className = "add-task-btn";
+goToday.textContent = "Сегодня";
+
+document.querySelector(
+    "#calendarSection .section-header"
+).append(goToday);
+
+goToday.onclick = () => {
+    const now = new Date();
+
+    currentMonth = now.getMonth();
+    currentYear = now.getFullYear();
+
+    localStorage.setItem(
+        "calendarMonth",
+        String(currentMonth)
+    );
+
+    localStorage.setItem(
+        "calendarYear",
+        String(currentYear)
+    );
+
+    renderCalendar();
+
+    calendarDays.querySelector(
+        "button.today"
+    )?.click();
+};
+
 loadTasks();
 renderTasks();
 updateProgress();
@@ -1286,7 +1581,7 @@ if (tg) {
         if (currentPage !== "home") showPage("home");
     });
 
-    tg.CloudStorage?.getItem?.("lumiTasks", (err, cloudValue) => {
+    if (tg.isVersionAtLeast?.("6.9")) tg.CloudStorage?.getItem?.("lumiTasks", (err, cloudValue) => {
         if (err || !cloudValue || localStorage.getItem("tasks")) return;
         try {
             const parsed = normalizeTasks(JSON.parse(cloudValue));
@@ -1302,4 +1597,147 @@ if (tg) {
 
     syncBackButton();
 }
+// ================================
+// ИНТЕРАКТИВНЫЙ ЗАЙЧИК LUMI
+// ================================
 
+const lumiBunny = document.querySelector(".lumi-bunny");
+
+const bunnyContainer = document.querySelector(
+    ".welcome-decoration"
+);
+
+if (lumiBunny && bunnyContainer instanceof HTMLElement) {
+
+    const bunnyReactions = [
+        "happy",
+        "wiggle",
+        "sparkles",
+        "shy",
+        "curious"
+    ];
+
+    let lastReaction = "";
+    let bunnyBusy = false;
+
+    bunnyContainer.removeAttribute("aria-hidden");
+    bunnyContainer.setAttribute("role", "button");
+    bunnyContainer.setAttribute("tabindex", "0");
+
+    bunnyContainer.setAttribute(
+        "aria-label",
+        "Погладить зайчика Люми"
+    );
+
+    // Создание волшебных звёздочек
+
+    function createBunnySparkles() {
+
+        for (let i = 0; i < 7; i++) {
+
+            const sparkle = document.createElement("span");
+
+            sparkle.className = "lumi-sparkle";
+            sparkle.textContent = "✦";
+
+            sparkle.setAttribute("aria-hidden", "true");
+
+            sparkle.style.left =
+                (20 + Math.random() * 60) + "%";
+
+            sparkle.style.top =
+                (35 + Math.random() * 35) + "%";
+
+            sparkle.style.fontSize =
+                (12 + Math.random() * 14) + "px";
+
+            sparkle.style.setProperty(
+                "--spark-x",
+                (Math.random() * 100 - 50) + "px"
+            );
+
+            sparkle.style.setProperty(
+                "--spark-y",
+                -(30 + Math.random() * 60) + "px"
+            );
+
+            sparkle.style.animationDelay =
+                (Math.random() * 0.25) + "s";
+
+            bunnyContainer.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1600);
+        }
+    }
+
+    // Случайная реакция зайчика
+
+    function reactBunny() {
+
+        if (bunnyBusy) return;
+
+        if (
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) return;
+
+        bunnyBusy = true;
+
+        // Исключаем повтор предыдущей реакции
+
+        const availableReactions = bunnyReactions.filter(
+            reaction => reaction !== lastReaction
+        );
+
+        const randomReaction = availableReactions[
+            Math.floor(
+                Math.random() * availableReactions.length
+            )
+        ];
+
+        lastReaction = randomReaction;
+
+        lumiBunny.classList.add(randomReaction);
+
+        if (randomReaction === "sparkles") {
+            createBunnySparkles();
+        }
+
+        // Возвращаем обычную анимацию
+
+        setTimeout(() => {
+
+            lumiBunny.classList.remove(randomReaction);
+
+            bunnyBusy = false;
+
+        }, 1600);
+    }
+
+    // Нажатие мышкой или пальцем
+
+    bunnyContainer.addEventListener(
+        "click",
+        reactBunny
+    );
+
+    // Управление с клавиатуры
+
+    bunnyContainer.addEventListener(
+        "keydown",
+        (event) => {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+                event.preventDefault();
+                reactBunny();
+            }
+
+        }
+    );
+}
